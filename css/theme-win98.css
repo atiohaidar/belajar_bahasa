@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Learning Language - Crisp Retro 3D Bevel & Modal Dialog Styles
+   ========================================================================== */
+
+/* 3D Outset Raised Panel / Card / Button */
+.win-outset {
+  background-color: var(--win-grey);
+  border: 2px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  box-shadow: 1px 1px 0px var(--win-black) !important;
+}
+
+/* 3D Sunken Inset Box / Input / Trough */
+.win-inset {
+  background-color: var(--win-white) !important;
+  border: 2px solid !important;
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
+  box-shadow: inset 1px 1px 0px var(--win-black) !important;
+}
+
+/* Retro 3D Sunken Text Input */
+.win-input-text {
+  width: 100%;
+  background-color: var(--win-white) !important;
+  color: var(--win-black) !important;
+  border: 2px solid !important;
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
+  box-shadow: inset 1px 1px 0px var(--win-black) !important;
+  padding: 14px 18px;
+  font-family: var(--font-win-mono);
+  font-size: var(--fs-md);
+  font-weight: bold;
+  outline: none;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.win-input-text:focus {
+  border-color: var(--win-green) var(--win-white) var(--win-white) var(--win-green) !important;
+  box-shadow: inset 2px 2px 0px var(--win-black) !important;
+}
+
+.win-input-text::placeholder {
+  color: #808080;
+  font-weight: normal;
+  font-style: italic;
+}
+
+/* Crisp Retro Interactive 3D Button */
+.win-btn {
+  background-color: var(--win-grey);
+  border: 2px solid;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white);
+  box-shadow: 1px 1px 0px var(--win-black);
+  padding: 8px 16px;
+  font-family: var(--font-win-sans);
+  font-weight: bold;
+  font-size: 13px;
+  color: var(--win-black);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  touch-action: manipulation;
+}
+
+.win-btn:active,
+.win-btn.pressed {
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark);
+  box-shadow: inset 1px 1px 0px var(--win-black);
+  padding: 9px 15px 7px 17px;
+}
+
+.win-btn-navy {
+  background-color: var(--win-green);
+  color: var(--win-white);
+}
+
+.win-btn-green {
+  background-color: var(--win-green);
+  color: var(--win-white);
+}
+
+.win-btn-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* Retro Window Frame & Modal Container */
+.win-window {
+  background-color: var(--win-grey);
+  border: 3px solid;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white);
+  box-shadow: 2px 2px 0px var(--win-black);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Game Title / Section Banner Header */
+.win-titlebar {
+  background: linear-gradient(90deg, var(--win-navy), var(--win-navy-light));
+  color: var(--win-white);
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  letter-spacing: 0.5px;
+}
+
+.win-titlebar-controls {
+  display: flex;
+  gap: 2px;
+}
+
+.win-title-btn {
+  width: 28px;
+  height: 28px;
+  background-color: var(--win-grey);
+  border: 1px solid;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white);
+  font-size: 13px;
+  font-weight: bold;
+  color: var(--win-black);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  touch-action: manipulation;
+}
+
+.win-title-btn:active {
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark);
+}
+
+/* Segmented Progress Bar */
+.win-progress-trough {
+  background-color: var(--win-grey);
+  border: 2px solid;
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark);
+  height: 20px;
+  padding: 2px;
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.win-progress-segment {
+  height: 100%;
+  flex: 1;
+  background-color: var(--win-grey);
+  border-right: 1px solid var(--win-shadow-dark);
+  transition: background-color 0.2s ease;
+}
+
+.win-progress-segment.active {
+  background-color: var(--win-yellow) !important;
+}
+
+.win-progress-segment.correct {
+  background-color: var(--win-green) !important;
+}
+
+.win-progress-segment.incorrect {
+  background-color: var(--win-red) !important;
+}
+
+.win-progress-segment.empty {
+  background-color: transparent !important;
+}
+
+/* Tactile Error Shake Animation */
+.win-shake {
+  animation: winShakeAnim 0.35s ease-in-out !important;
+  background-color: #fce8e6 !important;
+  border-color: var(--win-red) !important;
+  color: var(--win-red) !important;
+}
+
+@keyframes winShakeAnim {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-6px);
+  }
+
+  40% {
+    transform: translateX(6px);
+  }
+
+  60% {
+    transform: translateX(-4px);
+  }
+
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Retro Modal Backdrop & Dialog Box */
+.win-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100dvh;
+  background-color: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 15px;
+}
+
+.win-modal {
+  width: 90%;
+  max-width: 480px;
+  background-color: var(--win-grey) !important;
+  border: 3px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  box-shadow: 4px 4px 0px var(--win-black) !important;
+  animation: winModalPop 0.15s ease-out;
+}
+
+@keyframes winModalPop {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Inline Quiz Feedback Drawer */
+.quiz-inline-feedback {
+  padding: 12px 16px;
+  border-top: 3px solid var(--win-shadow-dark);
+  animation: slideFeedbackUp 0.15s ease-out;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quiz-inline-feedback.correct {
+  background-color: #e6f4ea !important;
+  border-color: #2e8b57 !important;
+}
+
+.quiz-inline-feedback.incorrect {
+  background-color: #fce8e6 !important;
+  border-color: #d9534f !important;
+}
+
+@keyframes slideFeedbackUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Custom Win98 Retro Context Menu */
+.win-context-menu {
+  width: 190px;
+  background-color: var(--win-grey) !important;
+  border: 2px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4) !important;
+  padding: 2px;
+}
+
+.win-context-header {
+  padding: 4px 8px;
+  font-family: var(--font-win-mono);
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--win-navy);
+  background-color: var(--win-light-grey);
+}
+
+.win-context-divider {
+  height: 1px;
+  background-color: var(--win-shadow-dark);
+  border-bottom: 1px solid var(--win-white);
+  margin: 3px 1px;
+}
+
+.win-context-item {
+  width: 100%;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 6px 10px;
+  font-family: var(--font-win-sans);
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--win-black);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.win-context-item:hover {
+  background-color: var(--win-navy) !important;
+  color: var(--win-white) !important;
+}

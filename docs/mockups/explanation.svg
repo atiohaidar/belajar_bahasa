@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg-teal { fill: #008080; }
+      .win-grey { fill: #c0c0c0; }
+      .win-navy { fill: #000080; }
+      .win-white { fill: #ffffff; }
+      
+      .text-title { font-family: 'MS Sans Serif', 'Tahoma', sans-serif; font-weight: bold; font-size: 12px; fill: #ffffff; }
+      .text-heading { font-family: 'Courier New', monospace; font-weight: bold; font-size: 18px; fill: #000080; }
+      .text-body { font-family: 'Tahoma', sans-serif; font-size: 13px; fill: #000000; line-height: 1.5; }
+      .text-btn { font-family: 'MS Sans Serif', 'Tahoma', sans-serif; font-weight: bold; font-size: 13px; fill: #000000; }
+    </style>
+  </defs>
+
+  <!-- Desktop Background -->
+  <rect x="0" y="0" width="800" height="600" class="bg-teal" />
+
+  <!-- Notepad / Help Window Frame -->
+  <rect x="80" y="40" width="640" height="510" class="win-grey" />
+  <polyline points="80,550 80,40 720,40" stroke="#ffffff" stroke-width="3" fill="none" />
+  <polyline points="720,40 720,550 80,550" stroke="#404040" stroke-width="3" fill="none" />
+
+  <!-- Titlebar -->
+  <rect x="84" y="44" width="632" height="24" class="win-navy" />
+  <text x="94" y="60" class="text-title">📖 LESSON GUIDE - Phrasal Verbs (Explanation First)</text>
+  <rect x="695" y="47" width="18" height="18" class="win-grey" />
+  <text x="700" y="61" font-family="sans-serif" font-weight="bold" font-size="12" fill="#000">X</text>
+
+  <!-- Menu Bar -->
+  <rect x="84" y="70" width="632" height="20" class="win-grey" />
+  <text x="94" y="84" font-family="Tahoma" font-size="11" fill="#000"><u>F</u>ile  <u>E</u>dit  <u>S</u>earch  <u>H</u>elp</text>
+  <line x1="84" y1="91" x2="716" y2="91" stroke="#808080" stroke-width="1" />
+
+  <!-- White Paper Page Area (Sunken) -->
+  <rect x="94" y="100" width="612" height="380" class="win-white" />
+  <polyline points="94,480 94,100 706,100" stroke="#808080" stroke-width="2" fill="none" />
+  <polyline points="706,100 706,480 94,480" stroke="#c0c0c0" stroke-width="2" fill="none" />
+
+  <!-- Content inside Paper -->
+  <g transform="translate(114, 120)">
+    <!-- Header Banner inside Document -->
+    <rect x="0" y="0" width="572" height="35" fill="#e6f2ff" stroke="#000080" stroke-width="1" />
+    <text x="15" y="23" class="text-heading">📌 CONCEPT: Phrasal Verbs basics</text>
+    
+    <!-- Speech API Button -->
+    <g transform="translate(420, 5)">
+      <rect x="0" y="0" width="140" height="25" class="win-grey" />
+      <polyline points="0,25 0,0 140,0" stroke="#ffffff" stroke-width="1" fill="none" />
+      <polyline points="140,0 140,25 0,25" stroke="#404040" stroke-width="1" fill="none" />
+      <text x="70" y="17" text-anchor="middle" font-family="Tahoma" font-size="11" font-weight="bold" fill="#000">🔊 Listen Rule</text>
+    </g>
+
+    <!-- Rule Explanation Text -->
+    <text x="0" y="65" font-family="Tahoma" font-weight="bold" font-size="14" fill="#000">Key Rule:</text>
+    <text x="0" y="85" class="text-body">A <tspan font-weight="bold" fill="#000080">phrasal verb</tspan> is a verb combined with a preposition or adverb.</text>
+    <text x="0" y="105" class="text-body">The combination creates a completely new meaning that differs from the original verb!</text>
+
+    <!-- Examples Box (Comparison Table) -->
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="572" height="150" fill="#f5f5f5" stroke="#808080" stroke-width="1" />
+      <rect x="0" y="0" width="572" height="25" fill="#c0c0c0" />
+      <text x="15" y="17" font-family="Tahoma" font-weight="bold" font-size="12" fill="#000">EXAMPLES COMPARISON</text>
+
+      <!-- Row 1: Correct -->
+      <circle cx="25" cy="50" r="10" fill="#2e8b57" />
+      <text x="25" y="54" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="12" fill="#fff">✓</text>
+      <text x="45" y="54" font-family="Courier New" font-weight="bold" font-size="13" fill="#006600">"I need to LOOK UP this word in the dictionary."</text>
+      <text x="45" y="70" font-family="Tahoma" font-size="11" fill="#555">→ Look up = search for information</text>
+
+      <line x1="15" y1="82" x2="557" y2="82" stroke="#d0d0d0" stroke-width="1" />
+
+      <!-- Row 2: Incorrect -->
+      <circle cx="25" cy="105" r="10" fill="#d9534f" />
+      <text x="25" y="109" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="12" fill="#fff">✗</text>
+      <text x="45" y="109" font-family="Courier New" font-weight="bold" font-size="13" fill="#cc0000">"I need to LOOK AFTER this word in the dictionary."</text>
+      <text x="45" y="125" font-family="Tahoma" font-size="11" fill="#555">→ Look after = take care of someone/something (wrong context!)</text>
+    </g>
+
+    <!-- Context Tip Box -->
+    <g transform="translate(0, 290)">
+      <rect x="0" y="0" width="572" height="50" fill="#ffffcc" stroke="#ffcc00" stroke-width="1" />
+      <text x="15" y="20" font-family="Tahoma" font-weight="bold" font-size="12" fill="#8b8000">💡 Pro Tip:</text>
+      <text x="15" y="38" font-family="Tahoma" font-size="12" fill="#333">Always learn the preposition together with the verb as a single unit!</text>
+    </g>
+  </g>
+
+  <!-- Bottom Window Action Bar -->
+  <g transform="translate(94, 495)">
+    <!-- Hint info -->
+    <text x="10" y="25" font-family="Tahoma" font-size="11" fill="#404040">Step 1 of 2: Concept Explanation</text>
+
+    <!-- Button: Ready for Quiz -->
+    <g transform="translate(420, 5)">
+      <rect x="0" y="0" width="190" height="36" class="win-grey" />
+      <polyline points="0,36 0,0 190,0" stroke="#ffffff" stroke-width="2" fill="none" />
+      <polyline points="190,0 190,36 0,36" stroke="#000000" stroke-width="2" fill="none" />
+      <rect x="3" y="3" width="184" height="30" fill="#000080" />
+      <text x="95" y="23" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="13" fill="#ffff00">READY? START QUIZ ▶</text>
+    </g>
+  </g>
+</svg>

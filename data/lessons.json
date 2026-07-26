@@ -1,0 +1,256 @@
+[
+  {
+    "id": "lesson_01",
+    "title": "Basic Greetings",
+    "section": "sec_01",
+    "difficulty": "easy",
+    "explanation": {
+      "rule": "Use 'Hello' or 'Good morning' to greet people formally. Use 'Hi' or 'Hey' with friends.",
+      "examples": [
+        {
+          "correct": "Good morning! How are you?",
+          "incorrect": "Good night! How are you? (at 9am)",
+          "note": "'Good night' is only used when leaving or going to sleep."
+        }
+      ],
+      "context": "Use every morning when meeting colleagues or friends."
+    },
+    "quiz": [
+      {
+        "id": "q1_1",
+        "type": "multiple_choice",
+        "question": "What is the polite greeting in the morning?",
+        "options": ["Good night", "Good morning", "Goodbye", "See you"],
+        "correct_answer": "Good morning",
+        "explanation": "Use 'Good morning' from sunrise until noon."
+      },
+      {
+        "id": "q1_2",
+        "type": "word_order",
+        "question": "Arrange the words to say hello politely:",
+        "words": ["you", "are", "How", "today", "?"],
+        "correct_answer": ["How", "are", "you", "today", "?"],
+        "explanation": "Standard question order: Question Word + Verb + Subject + Time."
+      },
+      {
+        "id": "q1_3",
+        "type": "fill_text",
+        "question": "Type the missing word: 'Nice to ____ you!'",
+        "correct_answer": "meet",
+        "explanation": "'Nice to meet you' is the standard polite phrase when meeting someone."
+      },
+      {
+        "id": "q1_4",
+        "type": "word_match",
+        "question": "Match the English greeting with its Indonesian translation:",
+        "pairs": [
+          { "left": "Good morning", "right": "Selamat pagi" },
+          { "left": "Good evening", "right": "Selamat malam" },
+          { "left": "Nice to meet you", "right": "Senang bertemu denganmu" }
+        ],
+        "explanation": "Greetings pair accurately with their day context."
+      }
+    ]
+  },
+  {
+    "id": "lesson_02",
+    "title": "Self Introductions",
+    "section": "sec_01",
+    "difficulty": "easy",
+    "explanation": {
+      "rule": "State your name using 'I am [Name]' or 'My name is [Name]'. Use 'I live in [City]'.",
+      "examples": [
+        {
+          "correct": "My name is Sarah. I live in Jakarta.",
+          "incorrect": "My name are Sarah. I living in Jakarta.",
+          "note": "'My name' is singular, so use 'is', not 'are'."
+        }
+      ],
+      "context": "Use when meeting someone for the first time."
+    },
+    "quiz": [
+      {
+        "id": "q2_1",
+        "type": "multiple_choice",
+        "question": "Choose the correct sentence to introduce yourself:",
+        "options": ["I am name Alex", "My name is Alex", "My name are Alex", "I is Alex"],
+        "correct_answer": "My name is Alex",
+        "explanation": "'My name' is singular third-person, so it takes 'is'."
+      },
+      {
+        "id": "q2_2",
+        "type": "word_order",
+        "question": "Arrange the words to state your home city:",
+        "words": ["live", "Jakarta", "I", "in"],
+        "correct_answer": ["I", "live", "in", "Jakarta"],
+        "explanation": "Subject + Verb + Preposition + Place."
+      },
+      {
+        "id": "q2_3",
+        "type": "fill_text",
+        "question": "Type the correct verb: 'I ____ 20 years old.'",
+        "correct_answer": "am",
+        "explanation": "In English, we say 'I am [age] years old' (verb to be)."
+      }
+    ]
+  },
+  {
+    "id": "lesson_03",
+    "title": "Present Simple Tense",
+    "section": "sec_02",
+    "difficulty": "medium",
+    "explanation": {
+      "rule": "Use Present Simple for daily habits and facts. Add '-s' or '-es' for He/She/It.",
+      "examples": [
+        {
+          "correct": "She plays tennis every Saturday.",
+          "incorrect": "She play tennis every Saturday.",
+          "note": "Third person singular (She) requires 's' on the verb."
+        }
+      ],
+      "context": "Use for routine actions, schedules, and general truths."
+    },
+    "quiz": [
+      {
+        "id": "q3_1",
+        "type": "multiple_choice",
+        "question": "He _____ (to eat) breakfast at 7 AM every day.",
+        "options": ["eat", "eats", "is eating", "ate"],
+        "correct_answer": "eats",
+        "explanation": "'He' takes verb + 's' in Present Simple."
+      },
+      {
+        "id": "q3_2",
+        "type": "word_order",
+        "question": "Arrange the sentence for a daily habit:",
+        "words": ["English", "study", "every", "I", "day"],
+        "correct_answer": ["I", "study", "English", "every", "day"],
+        "explanation": "Subject (I) + Verb (study) + Object (English) + Time (every day)."
+      },
+      {
+        "id": "q3_3",
+        "type": "fill_text",
+        "question": "Type the correct negative form: 'They ____ not like coffee.'",
+        "correct_answer": "do",
+        "explanation": "Use 'do not' for They/We/You/I in Present Simple negative."
+      }
+    ]
+  },
+  {
+    "id": "lesson_04",
+    "title": "Daily Routine Verbs",
+    "section": "sec_02",
+    "difficulty": "medium",
+    "explanation": {
+      "rule": "Common routine verbs include: wake up, drink coffee, go to work, go to bed.",
+      "examples": [
+        {
+          "correct": "I wake up at 6 AM.",
+          "incorrect": "I am wake up at 6 AM.",
+          "note": "Do not add 'am' before routine action verbs."
+        }
+      ],
+      "context": "Describing your daily schedule."
+    },
+    "quiz": [
+      {
+        "id": "q4_1",
+        "type": "word_match",
+        "question": "Match the English verb with its daily action:",
+        "pairs": [
+          { "left": "Wake up", "right": "Bangun tidur" },
+          { "left": "Go to bed", "right": "Pergi tidur" },
+          { "left": "Have lunch", "right": "Makan siang" }
+        ],
+        "explanation": "Daily routine phrasal verbs pair with their Indonesian equivalents."
+      },
+      {
+        "id": "q4_2",
+        "type": "fill_text",
+        "question": "Type the missing preposition: 'I go __ school by bus.'",
+        "correct_answer": "to",
+        "explanation": "'Go to [place]' indicates movement toward a destination."
+      }
+    ]
+  },
+  {
+    "id": "lesson_05",
+    "title": "Phrasal Verbs: Look",
+    "section": "sec_03",
+    "difficulty": "hard",
+    "explanation": {
+      "rule": "Phrasal verbs combine a verb + preposition to create a new meaning.",
+      "examples": [
+        {
+          "correct": "Please look after my cat.",
+          "incorrect": "Please look up my cat.",
+          "note": "'Look after' = take care of. 'Look up' = search in a dictionary/reference."
+        }
+      ],
+      "context": "Essential for natural English conversation."
+    },
+    "quiz": [
+      {
+        "id": "q5_1",
+        "type": "multiple_choice",
+        "question": "Which phrasal verb means 'to take care of someone'?",
+        "options": ["Look for", "Look up", "Look after", "Look into"],
+        "correct_answer": "Look after",
+        "explanation": "'Look after' means to take care of someone or something."
+      },
+      {
+        "id": "q5_2",
+        "type": "word_order",
+        "question": "Arrange the sentence correctly:",
+        "words": ["up", "word", "the", "Look", "dictionary", "in", "the"],
+        "correct_answer": ["Look", "up", "the", "word", "in", "the", "dictionary"],
+        "explanation": "Look up + Object + in + Location."
+      },
+      {
+        "id": "q5_3",
+        "type": "word_match",
+        "question": "Match the phrasal verb with its meaning:",
+        "pairs": [
+          { "left": "Look after", "right": "Merawat / Menjaga" },
+          { "left": "Look up", "right": "Mencari di kamus" },
+          { "left": "Look for", "right": "Mencari barang hilang" }
+        ],
+        "explanation": "Each preposition changes the meaning of 'look'."
+      }
+    ]
+  },
+  {
+    "id": "lesson_06",
+    "title": "Prepositions of Time & Place",
+    "section": "sec_03",
+    "difficulty": "hard",
+    "explanation": {
+      "rule": "Use 'IN' for years/months/cities. Use 'ON' for days/dates. Use 'AT' for exact times/specific spots.",
+      "examples": [
+        {
+          "correct": "The meeting is at 9 AM on Monday.",
+          "incorrect": "The meeting is in 9 AM in Monday.",
+          "note": "'At' for specific time (9 AM), 'On' for specific day (Monday)."
+        }
+      ],
+      "context": "Specifying precise time and location details."
+    },
+    "quiz": [
+      {
+        "id": "q6_1",
+        "type": "multiple_choice",
+        "question": "I was born _____ 2005.",
+        "options": ["at", "on", "in", "by"],
+        "correct_answer": "in",
+        "explanation": "Use 'in' for years, centuries, and months."
+      },
+      {
+        "id": "q6_2",
+        "type": "fill_text",
+        "question": "Type the correct preposition: 'We will meet __ 3 PM.'",
+        "correct_answer": "at",
+        "explanation": "Use 'at' for specific clock times."
+      }
+    ]
+  }
+]

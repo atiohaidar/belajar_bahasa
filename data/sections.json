@@ -1,0 +1,23 @@
+[
+  {
+    "id": "sec_01",
+    "title": "Unit 1: Beginner Greetings & Basics",
+    "description": "Master everyday English phrases and basic introductions.",
+    "difficulty": "easy",
+    "lessons": ["lesson_01", "lesson_02"]
+  },
+  {
+    "id": "sec_02",
+    "title": "Unit 2: Present Simple & Daily Routines",
+    "description": "Learn rules for habits, daily verbs, and sentence structures.",
+    "difficulty": "medium",
+    "lessons": ["lesson_03", "lesson_04"]
+  },
+  {
+    "id": "sec_03",
+    "title": "Unit 3: Phrasal Verbs & Prepositions",
+    "description": "Master complex phrasal combinations and preposition usage.",
+    "difficulty": "hard",
+    "lessons": ["lesson_05", "lesson_06"]
+  }
+]

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg-teal { fill: #008080; }
+      .win-grey { fill: #c0c0c0; }
+      .win-navy { fill: #000080; }
+      .win-white { fill: #ffffff; }
+      
+      .text-title { font-family: 'MS Sans Serif', 'Tahoma', sans-serif; font-weight: bold; font-size: 12px; fill: #ffffff; }
+      .text-question { font-family: 'Courier New', monospace; font-weight: bold; font-size: 16px; fill: #000080; }
+      .text-opt { font-family: 'Tahoma', sans-serif; font-weight: bold; font-size: 13px; fill: #000000; }
+      .text-btn { font-family: 'MS Sans Serif', 'Tahoma', sans-serif; font-weight: bold; font-size: 13px; fill: #000000; }
+    </style>
+  </defs>
+
+  <!-- Desktop Background -->
+  <rect x="0" y="0" width="800" height="600" class="bg-teal" />
+
+  <!-- Quiz Game Window Frame -->
+  <rect x="80" y="30" width="640" height="530" class="win-grey" />
+  <polyline points="80,560 80,30 720,30" stroke="#ffffff" stroke-width="3" fill="none" />
+  <polyline points="720,30 720,560 80,560" stroke="#404040" stroke-width="3" fill="none" />
+
+  <!-- Titlebar -->
+  <rect x="84" y="34" width="632" height="24" class="win-navy" />
+  <text x="94" y="50" class="text-title">🎮 QUIZ IN PROGRESS - Level 03: Phrasal Verbs</text>
+  <rect x="695" y="37" width="18" height="18" class="win-grey" />
+  <text x="700" y="51" font-family="sans-serif" font-weight="bold" font-size="12" fill="#000">X</text>
+
+  <!-- Top Progress Bar & Score Area -->
+  <g transform="translate(100, 70)">
+    <text x="0" y="15" font-family="Tahoma" font-weight="bold" font-size="12" fill="#000">QUESTION 2 OF 5</text>
+    <text x="430" y="15" font-family="Tahoma" font-weight="bold" font-size="12" fill="#000080">SCORE: 20 PTS  ❤️ ❤️ ❤️</text>
+
+    <!-- Win98 Chunky Segmented Progress Bar Trough -->
+    <rect x="0" y="25" width="600" height="20" fill="#c0c0c0" />
+    <polyline points="0,45 0,25 600,25" stroke="#808080" stroke-width="2" fill="none" />
+    <polyline points="600,25 600,45 0,45" stroke="#ffffff" stroke-width="2" fill="none" />
+
+    <!-- Progress Segments (Blue Win98 Blocks) -->
+    <rect x="4" y="29" width="40" height="12" fill="#000080" />
+    <rect x="48" y="29" width="40" height="12" fill="#000080" />
+    <rect x="92" y="29" width="40" height="12" fill="#000080" />
+    <rect x="136" y="29" width="40" height="12" fill="#000080" opacity="0.3" />
+    <rect x="180" y="29" width="40" height="12" fill="#000080" opacity="0.3" />
+  </g>
+
+  <!-- Main Question Box (Sunken White Area) -->
+  <g transform="translate(100, 140)">
+    <rect x="0" y="0" width="600" height="110" class="win-white" />
+    <polyline points="0,110 0,0 600,0" stroke="#808080" stroke-width="2" fill="none" />
+    <polyline points="600,0 600,110 0,110" stroke="#ffffff" stroke-width="2" fill="none" />
+
+    <!-- Web Speech Speaker Button -->
+    <g transform="translate(510, 15)">
+      <rect x="0" y="0" width="75" height="30" class="win-grey" />
+      <polyline points="0,30 0,0 75,0" stroke="#ffffff" stroke-width="1" fill="none" />
+      <polyline points="75,0 75,30 0,30" stroke="#404040" stroke-width="1" fill="none" />
+      <text x="37" y="20" text-anchor="middle" font-family="Tahoma" font-size="12" font-weight="bold">🔊 Read</text>
+    </g>
+
+    <!-- Question Text -->
+    <text x="25" y="35" font-family="Tahoma" font-weight="bold" font-size="12" fill="#808080">TYPE: FILL IN THE BLANK</text>
+    <text x="25" y="70" class="text-question">"Please __________ your baby brother while Mom is away."</text>
+  </g>
+
+  <!-- Options Container (4 Win98 Push Buttons) -->
+  <g transform="translate(100, 270)">
+    <!-- Option A (SELECTED STATE) -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="285" height="50" class="win-grey" />
+      <!-- Inset Border for Pressed/Selected effect -->
+      <polyline points="0,50 0,0 285,0" stroke="#404040" stroke-width="2" fill="none" />
+      <polyline points="285,0 285,50 0,50" stroke="#ffffff" stroke-width="2" fill="none" />
+      <rect x="2" y="2" width="281" height="46" fill="#000080" />
+      <text x="20" y="30" font-family="Tahoma" font-weight="bold" font-size="14" fill="#ffff00">A.  look after  [SELECTED]</text>
+    </g>
+
+    <!-- Option B -->
+    <g transform="translate(315, 0)">
+      <rect x="0" y="0" width="285" height="50" class="win-grey" />
+      <polyline points="0,50 0,0 285,0" stroke="#ffffff" stroke-width="2" fill="none" />
+      <polyline points="285,0 285,50 0,50" stroke="#404040" stroke-width="2" fill="none" />
+      <text x="20" y="30" class="text-opt">B.  look up</text>
+    </g>
+
+    <!-- Option C -->
+    <g transform="translate(0, 65)">
+      <rect x="0" y="0" width="285" height="50" class="win-grey" />
+      <polyline points="0,50 0,0 285,0" stroke="#ffffff" stroke-width="2" fill="none" />
+      <polyline points="285,0 285,50 0,50" stroke="#404040" stroke-width="2" fill="none" />
+      <text x="20" y="30" class="text-opt">C.  look into</text>
+    </g>
+
+    <!-- Option D -->
+    <g transform="translate(315, 65)">
+      <rect x="0" y="0" width="285" height="50" class="win-grey" />
+      <polyline points="0,50 0,0 285,0" stroke="#ffffff" stroke-width="2" fill="none" />
+      <polyline points="285,0 285,50 0,50" stroke="#404040" stroke-width="2" fill="none" />
+      <text x="20" y="30" class="text-opt">D.  look out</text>
+    </g>
+  </g>
+
+  <!-- Submit Answer / Hint Controls -->
+  <g transform="translate(100, 410)">
+    <!-- Hint Button -->
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="120" height="38" class="win-grey" />
+      <polyline points="0,38 0,0 120,0" stroke="#ffffff" stroke-width="2" fill="none" />
+      <polyline points="120,0 120,38 0,38" stroke="#404040" stroke-width="2" fill="none" />
+      <text x="60" y="24" text-anchor="middle" font-family="Tahoma" font-size="12" font-weight="bold">💡 Hint (1)</text>
+    </g>
+
+    <!-- Submit Button -->
+    <g transform="translate(380, 0)">
+      <rect x="0" y="0" width="220" height="38" class="win-grey" />
+      <polyline points="0,38 0,0 220,0" stroke="#ffffff" stroke-width="2" fill="none" />
+      <polyline points="220,0 220,38 0,38" stroke="#404040" stroke-width="2" fill="none" />
+      <rect x="3" y="3" width="214" height="32" fill="#2e8b57" />
+      <text x="110" y="24" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="13" fill="#ffffff">CHECK ANSWER ↵</text>
+    </g>
+  </g>
+
+  <!-- Win98 Dialog Popup overlay (Showing Feedback popup preview) -->
+  <g transform="translate(200, 220)">
+    <!-- Dialog Box Frame -->
+    <rect x="0" y="0" width="400" height="180" class="win-grey" />
+    <polyline points="0,180 0,0 400,0" stroke="#ffffff" stroke-width="3" fill="none" />
+    <polyline points="400,0 400,180 0,180" stroke="#000000" stroke-width="3" fill="none" />
+
+    <!-- Dialog Titlebar -->
+    <rect x="4" y="4" width="392" height="22" class="win-navy" />
+    <text x="12" y="19" class="text-title">INFO - ANSWER CORRECT!</text>
+    <rect x="375" y="6" width="18" height="18" class="win-grey" />
+    <text x="380" y="20" font-family="sans-serif" font-weight="bold" font-size="11" fill="#000">X</text>
+
+    <!-- Info Icon & Message -->
+    <!-- Win98 Info Icon Circle -->
+    <circle cx="45" cy="75" r="18" fill="#000080" />
+    <text x="45" y="82" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="22" fill="#fff">i</text>
+
+    <text x="80" y="65" font-family="Tahoma" font-weight="bold" font-size="14" fill="#008000">✓ Excellent! (+10 XP)</text>
+    <text x="80" y="85" font-family="Tahoma" font-size="12" fill="#000">'Look after' means to take care of someone.</text>
+    <text x="80" y="105" font-family="Tahoma" font-size="11" fill="#555">First attempt bonus: +5 XP!</text>
+
+    <!-- Dialog Button: OK / NEXT -->
+    <g transform="translate(140, 130)">
+      <rect x="0" y="0" width="120" height="32" class="win-grey" />
+      <polyline points="0,32 0,0 120,0" stroke="#ffffff" stroke-width="2" fill="none" />
+      <polyline points="120,0 120,32 0,32" stroke="#404040" stroke-width="2" fill="none" />
+      <text x="60" y="21" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="12" fill="#000">NEXT ▶</text>
+    </g>
+  </g>
+</svg>

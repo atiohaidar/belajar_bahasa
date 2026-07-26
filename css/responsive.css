@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Learning Language - Fullscreen Layouts & Crisp Contrast Rules
+   ========================================================================== */
+
+/* Screen Wrapper fills 100% width and height */
+.screen-wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  overflow: hidden;
+  background-color: var(--win-grey);
+}
+
+/* Fullscreen Window Layout */
+.win-window-full {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--win-grey) !important;
+  color: var(--win-black) !important;
+  border: none;
+}
+
+/* Scrollable Main Content Body */
+.window-body-scroll {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  gap: 14px;
+  overflow-y: auto;
+  background-color: var(--win-grey) !important;
+  color: var(--win-black) !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Fixed Bottom Action Footer */
+.window-footer-fixed {
+  padding: 12px 16px;
+  background-color: var(--win-grey) !important;
+  border-top: 2px solid var(--win-white) !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  z-index: 10;
+  box-shadow: 0 -2px 0 var(--win-shadow-dark);
+}
+
+/* Question Header Bar (White Inset Box) */
+.question-prompt-card {
+  background-color: var(--win-white) !important;
+  border: 2px solid !important;
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: inset 1px 1px 0px var(--win-black) !important;
+}
+
+.question-prompt-text {
+  font-family: var(--font-win-mono);
+  font-weight: bold;
+  font-size: 16px;
+  color: var(--win-navy) !important;
+  line-height: 1.4;
+}
+
+/* Audio Speaker Button (Compact Icon Style) */
+.btn-speaker {
+  background-color: var(--win-grey) !important;
+  color: var(--win-black) !important;
+  border: 2px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.btn-speaker:active {
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
+}
+
+/* Landscape Rules */
+@media screen and (orientation: landscape) and (max-height: 600px) {
+  .window-body-scroll {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .question-prompt-card {
+    padding: 10px 14px;
+  }
+
+  .question-prompt-text {
+    font-size: 14px;
+  }
+
+  .window-footer-fixed {
+    padding: 8px 12px;
+  }
+}
+
+/* Touch Device Target Sizing */
+@media (pointer: coarse) {
+
+  .win-btn,
+  .word-tile,
+  .match-card,
+  .map-node {
+    min-height: 46px;
+  }
+}

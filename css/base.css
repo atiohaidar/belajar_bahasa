@@ -1,0 +1,81 @@
+/* ==========================================================================
+   Learning Language - Crisp Retro Base Variables & Layout
+   ========================================================================== */
+
+:root {
+  /* Classic 3D Retro Palette */
+  --win-teal: #008080;
+  --win-grey: #c0c0c0;
+  --win-navy: #1a5c38;
+  --win-navy-light: #2e8b57;
+  --win-white: #ffffff;
+  --win-black: #000000;
+  --win-dark-grey: #808080;
+  --win-light-grey: #e4e4e4;
+  --win-shadow-dark: #404040;
+
+  /* Game Accents */
+  --win-yellow: #ffff00;
+  --win-green: #2e8b57;
+  --win-red: #d9534f;
+  --win-gold: #ffd700;
+
+  /* Typography */
+  --font-win-sans: 'MS Sans Serif', 'Tahoma', -apple-system, sans-serif;
+  --font-win-mono: 'Courier New', 'Fixedsys', monospace;
+  --font-win-display: 'Press Start 2P', 'Courier New', monospace;
+
+  /* Type Scale (~1.33 ratio) */
+  --fs-xs: 11px;
+  --fs-sm: 13px;
+  --fs-base: 15px;
+  --fs-md: 18px;
+  --fs-lg: 24px;
+  --fs-xl: 32px;
+  --fs-display: 40px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--win-teal);
+  font-family: var(--font-win-sans);
+  font-size: 13px;
+  color: var(--win-black);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fullscreen App Container */
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100vw;
+  height: 100dvh;
+  background-color: var(--win-teal);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Main Viewport Container */
+#screen-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+}

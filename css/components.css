@@ -1,0 +1,322 @@
+/* ==========================================================================
+   Learning Language - Smooth Natural Overworld Map & Component Styles
+   ========================================================================== */
+
+/* Top HUD Header */
+.top-hud {
+  height: 44px;
+  background-color: var(--win-grey) !important;
+  color: var(--win-black) !important;
+  border-bottom: 2px solid var(--win-shadow-dark);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 16px;
+  gap: 8px;
+  z-index: 100;
+  box-shadow: 0 2px 0 var(--win-white);
+}
+
+.hud-stat-box {
+  background-color: var(--win-grey) !important;
+  border: 2px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  padding: 3px 8px;
+  font-family: var(--font-win-sans);
+  font-weight: bold;
+  font-size: var(--fs-xs);
+  color: var(--win-black) !important;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Word Order Dropzone */
+.sentence-dropzone {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-height: 64px;
+  padding: 12px;
+  margin: 10px 0;
+  align-items: center;
+  background-color: var(--win-white) !important;
+  border: 2px solid !important;
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
+  box-shadow: inset 1px 1px 0px var(--win-black) !important;
+  border-radius: 4px;
+}
+
+/* Word Pool Container */
+.word-pool {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-height: 50px;
+  padding: 10px 0;
+  margin-top: 5px;
+}
+
+/* Word Tile */
+.word-tile {
+  background-color: var(--win-grey) !important;
+  border: 2px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  box-shadow: 1px 1px 0px var(--win-black) !important;
+  padding: 10px 16px;
+  font-family: var(--font-win-mono);
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  touch-action: manipulation;
+  color: var(--win-black) !important;
+  border-radius: 4px;
+}
+
+.word-tile:active {
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
+}
+
+.word-tile.placed {
+  background-color: var(--win-green) !important;
+  color: var(--win-white) !important;
+}
+
+/* Word Matching Pair Cards */
+.match-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 10px 0;
+}
+
+/* Quiz Answer Button — White card with high-contrast selected state */
+.quiz-answer-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--win-white) !important;
+  color: var(--win-black) !important;
+  border: 2px solid;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white);
+  box-shadow: 1px 1px 0px var(--win-black);
+  transition: background-color 0.1s ease, color 0.1s ease;
+}
+
+.quiz-answer-btn .opt-prefix {
+  color: var(--win-green);
+  font-weight: bold;
+}
+
+.quiz-answer-btn:hover {
+  background-color: #f0f0f0 !important;
+}
+
+.quiz-answer-btn.selected,
+.quiz-answer-btn.pressed {
+  background-color: var(--win-green) !important;
+  color: var(--win-white) !important;
+  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
+  box-shadow: inset 1px 1px 0px var(--win-black) !important;
+}
+
+.quiz-answer-btn.selected .opt-prefix,
+.quiz-answer-btn.pressed .opt-prefix {
+  color: var(--win-yellow) !important;
+}
+
+.match-card {
+  background-color: var(--win-grey) !important;
+  color: var(--win-black) !important;
+  border: 2px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  padding: 14px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 14px;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 4px;
+}
+
+.match-card.selected {
+  background-color: var(--win-green) !important;
+  color: var(--win-white) !important;
+}
+
+.match-card.matched {
+  background-color: var(--win-green) !important;
+  color: var(--win-white) !important;
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Horizontal Overworld Map Viewport */
+.map-viewport-horizontal {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  background-color: #2e8b57 !important;
+  background-image:
+    radial-gradient(#246b43 15%, transparent 16%),
+    radial-gradient(#246b43 15%, transparent 16%);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Horizontal Map Stage Container */
+.map-horizontal-stage {
+  position: relative;
+  width: 1280px;
+  height: 100%;
+  min-height: 340px;
+  padding: 20px;
+}
+
+.map-svg-horizontal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1280px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Node positioned absolutely along X/Y axis */
+.map-node-absolute {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: var(--win-grey) !important;
+  color: var(--win-black) !important;
+  border: 3px solid var(--win-black) !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35) !important;
+  touch-action: manipulation;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-node-absolute:hover {
+  transform: scale(1.08);
+}
+
+.map-node-absolute.completed {
+  background-color: var(--win-gold) !important;
+  border-color: var(--win-black) !important;
+}
+
+.map-node-absolute.active {
+  background-color: var(--win-green) !important;
+  color: var(--win-white) !important;
+  border-color: var(--win-white) !important;
+  animation: nodePulse 1.2s infinite alternate;
+}
+
+.map-node-absolute.locked {
+  background-color: var(--win-dark-grey) !important;
+  color: var(--win-grey) !important;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+@keyframes nodePulse {
+  from {
+    box-shadow: 0 0 0px var(--win-yellow);
+  }
+
+  to {
+    box-shadow: 0 0 18px var(--win-yellow);
+  }
+}
+
+.node-label {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background-color: var(--win-white) !important;
+  color: var(--win-black) !important;
+  border: 2px solid var(--win-black) !important;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-family: var(--font-win-mono);
+  font-size: 11px;
+  font-weight: bold;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Duolingo-Style Node Popover Card */
+.node-popover-card {
+  position: absolute;
+  width: 270px;
+  background-color: var(--win-grey) !important;
+  border: 3px solid !important;
+  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
+  box-shadow: 4px 4px 12px rgba(0, 0, 0, 0.45) !important;
+  z-index: 50;
+  animation: popoverFadeIn 0.15s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes popoverFadeIn {
+  from {
+    transform: scale(0.9) translateY(6px);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+.node-popover-card::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 10px solid transparent;
+  border-right: 10px solid transparent;
+  border-top: 10px solid var(--win-shadow-dark);
+}
+
+.node-popover-card.pos-below::after {
+  top: -10px;
+  bottom: auto;
+  border-top: none;
+  border-bottom: 10px solid var(--win-white);
+}
+
+.popover-body {
+  padding: 12px;
+  background-color: var(--win-white) !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.popover-actions {
+  padding: 10px;
+  background-color: var(--win-grey) !important;
+  border-top: 2px solid var(--win-shadow-dark);
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}

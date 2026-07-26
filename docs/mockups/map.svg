@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg-teal { fill: #008080; }
+      .win-grey { fill: #c0c0c0; }
+      .win-navy { fill: #000080; }
+      .win-white { fill: #ffffff; }
+      .win-dark { fill: #808080; }
+      
+      .text-title { font-family: 'MS Sans Serif', 'Tahoma', sans-serif; font-weight: bold; font-size: 12px; fill: #ffffff; }
+      .text-node-title { font-family: 'Courier New', monospace; font-weight: bold; font-size: 13px; fill: #000000; }
+      .text-hud { font-family: 'Tahoma', sans-serif; font-weight: bold; font-size: 12px; fill: #000080; }
+      .text-btn { font-family: 'MS Sans Serif', 'Tahoma', sans-serif; font-weight: bold; font-size: 13px; fill: #000000; }
+    </style>
+  </defs>
+
+  <!-- Desktop Background -->
+  <rect x="0" y="0" width="800" height="600" class="bg-teal" />
+
+  <!-- Window Frame -->
+  <rect x="50" y="30" width="700" height="520" class="win-grey" />
+  <polyline points="50,550 50,30 750,30" stroke="#ffffff" stroke-width="3" fill="none" />
+  <polyline points="750,30 750,550 50,550" stroke="#404040" stroke-width="3" fill="none" />
+
+  <!-- Titlebar -->
+  <rect x="54" y="34" width="692" height="24" class="win-navy" />
+  <text x="64" y="50" class="text-title">🗺️ Learning Language - [WORLD MAP: SECTION 1 - BEGINNER FOUNDATION]</text>
+  
+  <!-- Window Controls -->
+  <rect x="725" y="37" width="18" height="18" class="win-grey" />
+  <text x="730" y="51" font-family="sans-serif" font-weight="bold" font-size="12" fill="#000">X</text>
+
+  <!-- HUD / Top Bar (Win98 Sunken Panel) -->
+  <g transform="translate(64, 65)">
+    <rect x="0" y="0" width="672" height="35" class="win-grey" />
+    <polyline points="0,35 0,0 672,0" stroke="#808080" stroke-width="2" fill="none" />
+    <polyline points="672,0 672,35 0,35" stroke="#ffffff" stroke-width="2" fill="none" />
+
+    <!-- HUD Stats -->
+    <text x="15" y="22" class="text-hud">👤 PLAYER: ATIO</text>
+    <text x="150" y="22" class="text-hud">⭐ LEVEL: 3 (320 XP)</text>
+    <text x="320" y="22" class="text-hud">🔥 STREAK: 5 DAYS</text>
+    <text x="490" y="22" class="text-hud">❤️ LIVES: 3/3</text>
+  </g>
+
+  <!-- Map Canvas (Retro Green Grass Grid Theme) -->
+  <g transform="translate(64, 110)">
+    <!-- Canvas Area -->
+    <rect x="0" y="0" width="672" height="320" fill="#2e8b57" />
+    <polyline points="0,320 0,0 672,0" stroke="#404040" stroke-width="2" fill="none" />
+    <polyline points="672,0 672,320 0,320" stroke="#ffffff" stroke-width="2" fill="none" />
+
+    <!-- Grid / Pixel Details -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#246b43" stroke-width="1"/>
+    </pattern>
+    <rect x="0" y="0" width="672" height="320" fill="url(#grid)" />
+
+    <!-- Path Line (Winding Snake Path) -->
+    <path d="M 70 240 Q 150 240 180 160 T 320 120 T 450 200 T 600 130" stroke="#ffff00" stroke-width="6" stroke-dasharray="10,6" fill="none" />
+
+    <!-- NODE 1: COMPLETED -->
+    <g transform="translate(70, 240)">
+      <circle cx="0" cy="0" r="22" fill="#ffd700" stroke="#000" stroke-width="2" />
+      <text x="0" y="5" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="16" fill="#000">✓</text>
+      <!-- Label Popup -->
+      <rect x="-50" y="28" width="100" height="20" fill="#ffffff" stroke="#000" stroke-width="1" />
+      <text x="0" y="42" text-anchor="middle" class="text-node-title">1. Greetings</text>
+    </g>
+
+    <!-- NODE 2: COMPLETED -->
+    <g transform="translate(180, 160)">
+      <circle cx="0" cy="0" r="22" fill="#ffd700" stroke="#000" stroke-width="2" />
+      <text x="0" y="5" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="16" fill="#000">✓</text>
+      <!-- Label Popup -->
+      <rect x="-55" y="28" width="110" height="20" fill="#ffffff" stroke="#000" stroke-width="1" />
+      <text x="0" y="42" text-anchor="middle" class="text-node-title">2. Present Simple</text>
+    </g>
+
+    <!-- NODE 3: CURRENT ACTIVE LEVEL (HYBRID) -->
+    <g transform="translate(320, 120)">
+      <!-- Pulsing Glow Ring -->
+      <circle cx="0" cy="0" r="28" fill="#ff4500" opacity="0.4" />
+      <circle cx="0" cy="0" r="24" fill="#000080" stroke="#ffffff" stroke-width="3" />
+      <!-- Star Icon -->
+      <text x="0" y="7" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="18" fill="#ffff00">★</text>
+      <!-- Pixel Character Mascot standing on node -->
+      <g transform="translate(-12, -55)">
+        <rect x="0" y="0" width="24" height="24" fill="#ff0000" />
+        <rect x="4" y="4" width="16" height="12" fill="#ffcc99" />
+        <rect x="6" y="8" width="4" height="4" fill="#000" />
+        <rect x="14" y="8" width="4" height="4" fill="#000" />
+        <text x="12" y="-5" text-anchor="middle" font-family="Tahoma" font-size="9" font-weight="bold" fill="#ffff00">YOU</text>
+      </g>
+      <!-- Label Popup -->
+      <rect x="-60" y="30" width="120" height="22" fill="#ffff00" stroke="#000" stroke-width="2" />
+      <text x="0" y="45" text-anchor="middle" class="text-node-title">3. Phrasal Verbs</text>
+    </g>
+
+    <!-- NODE 4: LOCKED -->
+    <g transform="translate(450, 200)">
+      <circle cx="0" cy="0" r="20" fill="#808080" stroke="#404040" stroke-width="2" />
+      <text x="0" y="5" text-anchor="middle" font-family="Tahoma" font-size="14" fill="#c0c0c0">🔒</text>
+      <!-- Label Popup -->
+      <rect x="-55" y="26" width="110" height="20" fill="#c0c0c0" stroke="#808080" stroke-width="1" />
+      <text x="0" y="40" text-anchor="middle" font-family="Courier New" font-size="11" fill="#404040">4. Prepositions</text>
+    </g>
+
+    <!-- NODE 5: BOSS CHECKPOINT -->
+    <g transform="translate(600, 130)">
+      <rect x="-20" y="-20" width="40" height="40" fill="#8b0000" stroke="#ff0000" stroke-width="2" />
+      <text x="0" y="6" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="16" fill="#fff">👑</text>
+      <rect x="-50" y="26" width="100" height="20" fill="#c0c0c0" stroke="#808080" stroke-width="1" />
+      <text x="0" y="40" text-anchor="middle" font-family="Courier New" font-weight="bold" font-size="11" fill="#8b0000">BOSS QUIZ 1</text>
+    </g>
+  </g>
+
+  <!-- Bottom Panel: Selected Level Details -->
+  <g transform="translate(64, 440)">
+    <rect x="0" y="0" width="672" height="95" class="win-grey" />
+    <polyline points="0,95 0,0 672,0" stroke="#ffffff" stroke-width="2" fill="none" />
+    <polyline points="672,0 672,95 0,95" stroke="#404040" stroke-width="2" fill="none" />
+
+    <!-- Info Box -->
+    <text x="20" y="25" font-family="Tahoma" font-weight="bold" font-size="14" fill="#000080">SELECTED LEVEL: 03 - PHRASAL VERBS</text>
+    <text x="20" y="50" font-family="Tahoma" font-size="12" fill="#000">Path System: <tspan font-weight="bold" fill="#d9534f">Explanation-First (Hard Concept)</tspan></text>
+    <text x="20" y="70" font-family="Tahoma" font-size="12" fill="#000">Goal: 5 Questions | Passing Score: 80% | Reward: +50 XP</text>
+
+    <!-- Start Button -->
+    <g transform="translate(490, 25)">
+      <rect x="0" y="0" width="160" height="45" class="win-grey" />
+      <polyline points="0,45 0,0 160,0" stroke="#ffffff" stroke-width="3" fill="none" />
+      <polyline points="160,0 160,45 0,45" stroke="#000000" stroke-width="3" fill="none" />
+      <rect x="4" y="4" width="152" height="37" fill="#000080" />
+      <text x="80" y="27" text-anchor="middle" font-family="Tahoma" font-weight="bold" font-size="14" fill="#ffff00">PLAY LEVEL ▶</text>
+    </g>
+  </g>
+</svg>
