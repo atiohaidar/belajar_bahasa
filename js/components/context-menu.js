@@ -4,6 +4,7 @@
 
 import { SFX } from '../utils/sfx.js';
 import { Dialog } from './dialog.js';
+import { Icons } from '../utils/icons.js';
 
 export const ContextMenu = {
   menuEl: null,
@@ -48,18 +49,18 @@ export const ContextMenu = {
         Learning Language
       </div>
       <div class="win-context-divider"></div>
-      <button class="win-context-item" id="ctx-home">
-        🏠 Go to Home
+      <button class="win-context-item" id="ctx-home" style="display: flex; align-items: center; gap: 6px;">
+        ${Icons.user(12, 'currentColor')} Go to Home
       </button>
-      <button class="win-context-item" id="ctx-map">
-        🗺️ World Map
+      <button class="win-context-item" id="ctx-map" style="display: flex; align-items: center; gap: 6px;">
+        ${Icons.game(12, 'currentColor')} World Map
       </button>
-      <button class="win-context-item" id="ctx-profile">
-        👤 Player Profile
+      <button class="win-context-item" id="ctx-profile" style="display: flex; align-items: center; gap: 6px;">
+        ${Icons.user(12, 'currentColor')} Player Profile
       </button>
       <div class="win-context-divider"></div>
-      <button class="win-context-item" id="ctx-about">
-        ℹ️ About Game
+      <button class="win-context-item" id="ctx-about" style="display: flex; align-items: center; gap: 6px;">
+        ${Icons.hint(12, 'currentColor')} About Game
       </button>
     `;
 
@@ -88,9 +89,9 @@ export const ContextMenu = {
       SFX.playClick();
       this.hide();
       Dialog.show({
-        title: 'ABOUT ENGLISH QUEST \'98',
-        message: 'English Quest \'98 v1.0<br>Retro Hybrid Language Learning System.<br><br>© 2026 Retro English Systems Inc.',
-        icon: '🎮'
+        title: 'ABOUT LEARNING LANGUAGE',
+        message: 'Learning Language v1.0<br>Retro Hybrid Language Learning System.<br><br>© 2026 Retro English Systems Inc.',
+        icon: Icons.game(22, 'var(--win-navy)')
       });
     });
   },

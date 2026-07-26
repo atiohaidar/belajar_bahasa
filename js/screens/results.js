@@ -3,6 +3,7 @@
    ========================================================================== */
 
 import { SFX } from '../utils/sfx.js';
+import { Icons } from '../utils/icons.js';
 
 export const ResultsScreen = {
   render(container, router, { summary, lesson }) {
@@ -13,15 +14,17 @@ export const ResultsScreen = {
       <div class="screen-wrapper" style="align-items: center; justify-content: center;">
         <div class="win-window" style="width: 100%; max-width: 500px; margin: auto;">
           <div class="win-titlebar">
-            <span>${passed ? '🎉 LESSON COMPLETED' : '💔 LESSON FAILED'}</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              ${passed ? `${Icons.party(14, '#f1c40f')} LESSON COMPLETED` : `${Icons.heartBroken(14, '#d9534f')} LESSON FAILED`}
+            </span>
           </div>
 
           <div style="padding: 20px; text-align: center; background-color: var(--win-grey);">
             <div style="font-size: 52px; margin-bottom: 10px; animation: bounceIcon 0.6s ease-in-out;">
-              ${passed ? '🏆' : '💀'}
+              ${passed ? Icons.trophy(56, '#f1c40f') : Icons.skull(56, '#d9534f')}
             </div>
 
-            <h2 style="margin: 0 0 10px 0; font-family: var(--font-win-mono); color: ${passed ? 'var(--win-navy)' : 'var(--win-red)'};">
+            <h2 style="margin: 0 0 10px 0; font-family: var(--font-win-sans); color: ${passed ? 'var(--win-navy)' : 'var(--win-red)'}; font-weight: bold;">
               ${passed ? 'LESSON COMPLETED!' : 'SYSTEM ERROR: RETRY NEEDED'}
             </h2>
 
@@ -32,19 +35,19 @@ export const ResultsScreen = {
             <!-- Detailed Stats Box including Waktu Pengerjaan -->
             <div class="win-inset" style="padding: 16px; background-color: var(--win-white); margin-bottom: 20px; text-align: left; font-size: 13px;">
               <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #ccc; padding-bottom: 6px;">
-                <span>⏱️ Waktu Pengerjaan:</span>
-                <strong style="color: var(--win-navy); font-family: var(--font-win-mono); font-size: 14px;">${timeDisplay}</strong>
+                <span>${Icons.timer(14, '#f39c12')} Waktu Pengerjaan:</span>
+                <strong style="color: var(--win-navy); font-family: var(--font-win-sans); font-size: 14px;">${timeDisplay}</strong>
               </div>
               <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #ccc; padding-bottom: 6px;">
                 <span>🎯 Accuracy Rating:</span>
                 <strong>${summary.accuracy}% (${summary.correctCount}/${summary.totalQuestions})</strong>
               </div>
               <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px dashed #ccc; padding-bottom: 6px;">
-                <span>⭐ Total XP Earned:</span>
+                <span>${Icons.star(14, '#f39c12')} Total XP Earned:</span>
                 <strong id="xp-counter" style="color: var(--win-green); font-size: 15px;">+${summary.totalXpEarned} XP</strong>
               </div>
               <div style="display: flex; justify-content: space-between;">
-                <span>❤️ Lives Remaining:</span>
+                <span>${Icons.heart(14, '#e74c3c')} Lives Remaining:</span>
                 <strong>${summary.livesRemaining} / 3</strong>
               </div>
             </div>

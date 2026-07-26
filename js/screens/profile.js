@@ -6,6 +6,7 @@ import { SFX } from '../utils/sfx.js';
 import { Progress } from '../engine/progress.js';
 import { Storage } from '../utils/storage.js';
 import { Dialog } from '../components/dialog.js';
+import { Icons } from '../utils/icons.js';
 
 export const ProfileScreen = {
   render(container, router) {
@@ -16,28 +17,28 @@ export const ProfileScreen = {
       {
         id: 'badge_first',
         name: 'First Steps',
-        icon: '🔰',
+        icon: Icons.star(32, '#f39c12'),
         desc: 'Complete your 1st lesson',
         unlocked: profile.completed_lessons.length >= 1
       },
       {
         id: 'badge_streak',
         name: 'On Fire',
-        icon: '🔥',
+        icon: Icons.fire(32, '#e67e22'),
         desc: 'Maintain a 3+ day streak',
         unlocked: profile.streak_days >= 3
       },
       {
         id: 'badge_level3',
         name: 'Quest Scholar',
-        icon: '⭐',
+        icon: Icons.trophy(32, '#f1c40f'),
         desc: 'Reach Level 3',
         unlocked: profile.current_level >= 3
       },
       {
         id: 'badge_master',
         name: 'Grammar Master',
-        icon: '👑',
+        icon: Icons.crown(32, '#f1c40f'),
         desc: 'Complete 5+ lessons',
         unlocked: profile.completed_lessons.length >= 5
       }
@@ -49,7 +50,9 @@ export const ProfileScreen = {
           
           <!-- Header Bar -->
           <div class="win-titlebar">
-            <span>👤 PLAYER PROFILE & HIGHSCORES</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              ${Icons.user(14, 'var(--win-white)')} PLAYER PROFILE & HIGHSCORES
+            </span>
             <button id="btn-close" class="win-title-btn">X</button>
           </div>
 
@@ -66,7 +69,7 @@ export const ProfileScreen = {
                 <div style="display: flex; gap: 10px; align-items: center;">
                   <input type="text" id="input-player-name" class="win-input-text" value="${profile.name}" placeholder="Enter name..." style="flex: 1; font-size: 14px;">
                   <button id="btn-save-name" class="win-btn win-btn-navy" style="white-space: nowrap;">
-                    💾 Save Name
+                    Save Name
                   </button>
                 </div>
               </div>
@@ -80,25 +83,25 @@ export const ProfileScreen = {
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px;">
                   
                   <div class="win-inset" style="padding: 12px; text-anchor: middle; text-align: center;">
-                    <div style="font-size: 24px;">⭐</div>
+                    <div style="margin-bottom: 4px;">${Icons.star(24, '#f39c12')}</div>
                     <div style="font-size: 18px; font-weight: bold; color: var(--win-green);">${profile.current_level}</div>
                     <div style="font-size: 11px; color: #555;">CURRENT LEVEL</div>
                   </div>
 
                   <div class="win-inset" style="padding: 12px; text-anchor: middle; text-align: center;">
-                    <div style="font-size: 24px;">💎</div>
+                    <div style="margin-bottom: 4px;">${Icons.gem(24, '#3498db')}</div>
                     <div style="font-size: 18px; font-weight: bold; color: var(--win-navy);">${profile.total_xp}</div>
                     <div style="font-size: 11px; color: #555;">TOTAL XP</div>
                   </div>
 
                   <div class="win-inset" style="padding: 12px; text-anchor: middle; text-align: center;">
-                    <div style="font-size: 24px;">🔥</div>
+                    <div style="margin-bottom: 4px;">${Icons.fire(24, '#e67e22')}</div>
                     <div style="font-size: 18px; font-weight: bold; color: var(--win-red);">${profile.streak_days}</div>
                     <div style="font-size: 11px; color: #555;">DAILY STREAK</div>
                   </div>
 
                   <div class="win-inset" style="padding: 12px; text-anchor: middle; text-align: center;">
-                    <div style="font-size: 24px;">📚</div>
+                    <div style="margin-bottom: 4px;">${Icons.book(24, '#8e44ad')}</div>
                     <div style="font-size: 18px; font-weight: bold; color: var(--win-black);">${profile.completed_lessons.length}</div>
                     <div style="font-size: 11px; color: #555;">LESSONS COMPLETED</div>
                   </div>
@@ -115,10 +118,10 @@ export const ProfileScreen = {
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px;">
                   ${badges.map(b => `
                     <div class="win-inset" style="padding: 10px; display: flex; gap: 12px; align-items: center; opacity: ${b.unlocked ? 1 : 0.45}; background-color: ${b.unlocked ? '#ffffee' : '#e0e0e0'};">
-                      <div style="font-size: 32px;">${b.icon}</div>
+                      <div>${b.icon}</div>
                       <div>
-                        <div style="font-weight: bold; font-size: 13px; color: ${b.unlocked ? 'var(--win-navy)' : '#666'};">
-                          ${b.name} ${b.unlocked ? '✓' : '🔒'}
+                        <div style="font-weight: bold; font-size: 13px; color: ${b.unlocked ? 'var(--win-navy)' : '#666'}; display: flex; align-items: center; gap: 4px;">
+                          ${b.name} ${b.unlocked ? Icons.check(14, 'var(--win-green)') : '🔒'}
                         </div>
                         <div style="font-size: 11px; color: #555;">${b.desc}</div>
                       </div>

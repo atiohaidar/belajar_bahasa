@@ -5,6 +5,7 @@
 
 import { SFX } from '../utils/sfx.js';
 import { Speech } from '../utils/speech.js';
+import { Icons } from '../utils/icons.js';
 
 export const ExplanationScreen = {
   render(container, router, { lesson }) {
@@ -16,7 +17,9 @@ export const ExplanationScreen = {
           
           <!-- Titlebar -->
           <div class="win-titlebar">
-            <span>📖 GUIDE.EXE - MINI LESSON: ${lesson.title.toUpperCase()}</span>
+            <span style="display: inline-flex; align-items: center; gap: 6px;">
+              ${Icons.book(14, 'var(--win-white)')} GUIDE.EXE - MINI LESSON: ${lesson.title.toUpperCase()}
+            </span>
             <button id="btn-close" class="win-title-btn" title="Close">X</button>
           </div>
 
@@ -25,15 +28,15 @@ export const ExplanationScreen = {
             <div class="win-inset" style="padding: 20px; background-color: var(--win-white); flex: 1;">
               
               <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--win-navy); padding-bottom: 10px; margin-bottom: 16px; flex-wrap: wrap; gap: 8px;">
-                <h2 style="margin: 0; font-family: var(--font-win-mono); font-size: 18px; color: var(--win-navy);">
-                  📌 CONCEPT: ${lesson.title}
+                <h2 style="margin: 0; font-family: var(--font-win-sans); font-size: 18px; color: var(--win-navy); font-weight: bold;">
+                  CONCEPT: ${lesson.title}
                 </h2>
                 <div style="display: flex; gap: 6px;">
                   <button id="btn-audio" class="btn-speaker" title="Listen Normal Speed">
-                    🔊 <span style="font-size:11px; font-weight:bold;">Listen</span>
+                    ${Icons.speaker(13, 'currentColor')} <span style="font-size:11px; font-weight:bold;">Listen</span>
                   </button>
                   <button id="btn-slow" class="btn-speaker" title="Listen Slow Speed">
-                    🐢 <span style="font-size:11px; font-weight:bold;">Slow</span>
+                    ${Icons.slow(13, 'currentColor')} <span style="font-size:11px; font-weight:bold;">Slow</span>
                   </button>
                 </div>
               </div>
@@ -52,22 +55,22 @@ export const ExplanationScreen = {
                 </div>
                 ${exp.examples.map(ex => `
                   <div style="margin-bottom: 10px; font-size: 13px;">
-                    <div style="color: var(--win-green); font-weight: bold; font-family: var(--font-win-mono);">
-                      ✓ Correct: "${ex.correct}"
+                    <div style="color: var(--win-green); font-weight: bold; font-family: var(--font-win-sans); display: inline-flex; align-items: center; gap: 4px;">
+                      ${Icons.check(14, 'var(--win-green)')} Correct: "${ex.correct}"
                     </div>
-                    <div style="color: var(--win-red); font-weight: bold; font-family: var(--font-win-mono);">
-                      ✗ Incorrect: "${ex.incorrect}"
+                    <div style="color: var(--win-red); font-weight: bold; font-family: var(--font-win-sans); display: inline-flex; align-items: center; gap: 4px; margin-top: 2px;">
+                      ${Icons.cross(14, 'var(--win-red)')} Incorrect: "${ex.incorrect}"
                     </div>
                     <div style="font-size: 11px; color: #555; margin-top: 2px;">
-                      👉 Note: ${ex.note}
+                      Note: ${ex.note}
                     </div>
                   </div>
                 `).join('')}
               </div>
 
               ${exp.context ? `
-                <div style="background-color: #ffffcc; border: 1px solid #cc9900; padding: 12px; font-size: 12px; color: #333;">
-                  💡 <strong>Pro Tip:</strong> ${exp.context}
+                <div style="background-color: #ffffcc; border: 1px solid #cc9900; padding: 12px; font-size: 13px; color: #333; line-height: 1.4; display: flex; align-items: flex-start; gap: 6px;">
+                  ${Icons.hint(14, '#f39c12')} <span><strong>Pro Tip:</strong> ${exp.context}</span>
                 </div>
               ` : ''}
 

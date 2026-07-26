@@ -44,6 +44,8 @@ export const QuestionRenderers = {
     let selectedAnswer = null;
     const optionButtons = [];
 
+    let keyHandler = null;
+
     const selectOption = (optText, btn) => {
       SFX.playClick();
       wrapper.querySelectorAll('.quiz-answer-btn').forEach(b => b.classList.remove('selected', 'pressed'));
@@ -52,7 +54,21 @@ export const QuestionRenderers = {
       onStateChange({
         isReady: true,
         getUserAnswer: () => selectedAnswer,
-        checkCorrect: () => selectedAnswer === q.correct_answer
+        checkCorrect: () => selectedAnswer === q.correct_answer,
+        showFeedback: (isCorrect) => {
+          if (keyHandler) document.removeEventListener('keydown', keyHandler);
+          optionButtons.forEach(item => {
+            item.btn.classList.remove('selected', 'pressed');
+            item.btn.style.pointerEvents = 'none';
+            if (item.optText === q.correct_answer) {
+              item.btn.classList.add('correct-choice');
+            } else if (item.optText === selectedAnswer && !isCorrect) {
+              item.btn.classList.add('incorrect-choice');
+            } else {
+              item.btn.classList.add('dimmed');
+            }
+          });
+        }
       });
     };
 
@@ -71,7 +87,7 @@ export const QuestionRenderers = {
     });
 
     // Keyboard Shortcuts (A, B, C, D or 1, 2, 3, 4)
-    const keyHandler = (e) => {
+    keyHandler = (e) => {
       const key = e.key.toUpperCase();
       let found = null;
       if (['A', 'B', 'C', 'D'].includes(key)) {
@@ -216,12 +232,12 @@ export const QuestionRenderers = {
     wrapper.style.width = '100%';
 
     const label = document.createElement('label');
-    label.style.fontFamily = 'var(--font-win-mono)';
+    label.style.fontFamily = 'var(--font-win-sans)';
     label.style.fontSize = 'var(--fs-sm)';
     label.style.fontWeight = 'bold';
     label.style.color = 'var(--win-green)';
     label.style.letterSpacing = '0.5px';
-    label.textContent = '⌨️ TYPE YOUR ANSWER BELOW:';
+    label.textContent = 'TYPE YOUR ANSWER BELOW:';
 
     const input = document.createElement('input');
     input.type = 'text';

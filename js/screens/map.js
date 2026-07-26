@@ -5,6 +5,7 @@
 
 import { SFX } from '../utils/sfx.js';
 import { Progress } from '../engine/progress.js';
+import { Icons } from '../utils/icons.js';
 
 export const MapScreen = {
   render(container, router, data) {
@@ -35,11 +36,11 @@ export const MapScreen = {
         
         <!-- Game Section Header Bar -->
         <div style="background-color: var(--win-grey); border-bottom: 2px solid var(--win-shadow-dark); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10;">
-          <div style="font-family: var(--font-win-mono); font-weight: bold; font-size: 13px; color: var(--win-navy);">
-            🗺️ WORLD MAP - SECTION 1: FOUNDATION (TAP LEVEL TO PLAY ➔)
+          <div style="font-family: var(--font-win-sans); font-weight: bold; font-size: 13px; color: var(--win-navy); display: inline-flex; align-items: center; gap: 6px;">
+            ${Icons.game(14, 'var(--win-navy)')} WORLD MAP - SECTION 1: FOUNDATION (TAP LEVEL TO PLAY ➔)
           </div>
           <button id="btn-home" class="win-btn" style="padding: 4px 10px; font-size: 11px;">
-            🏠 Home
+            Home
           </button>
         </div>
 
@@ -66,10 +67,10 @@ export const MapScreen = {
       let icon = '🔒';
       if (isCompleted) {
         nodeClass = 'completed';
-        icon = '✓';
+        icon = Icons.check(18, 'var(--win-black)');
       } else if (isActive) {
         nodeClass = 'active';
-        icon = '★';
+        icon = Icons.star(18, '#ffffff');
       }
 
       return `
@@ -77,9 +78,9 @@ export const MapScreen = {
                      style="left: ${center.cx - 32}px; top: ${center.cy - 32}px;">
                   ${icon}
                   ${isActive ? `
-                    <!-- Standard User Avatar (No Wizard Mascot) -->
+                    <!-- Standard User Avatar -->
                     <div style="position:absolute; top:-38px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; pointer-events:none;">
-                      <div style="font-size:20px;">👤</div>
+                      <div>${Icons.user(20, '#ffff00')}</div>
                       <div style="font-weight:bold; font-size:9px; color:yellow; background:black; padding:1px 5px; border:1px solid white; border-radius:3px;">YOU</div>
                     </div>
                   ` : ''}

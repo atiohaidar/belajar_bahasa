@@ -4,6 +4,7 @@
 
 import { Progress } from '../engine/progress.js';
 import { SFX } from '../utils/sfx.js';
+import { Icons } from '../utils/icons.js';
 
 export const TopHUD = {
   render(containerEl, router) {
@@ -12,24 +13,24 @@ export const TopHUD = {
     containerEl.innerHTML = `
       <header class="top-hud">
         <div style="display: flex; align-items: center; gap: 8px;">
-          <div style="font-family: var(--font-win-display); font-weight: bold; font-size: var(--fs-xs); color: var(--win-green); letter-spacing: 0.5px;">
-            🎮 Learning Language
+          <div style="font-family: var(--font-win-display); font-weight: bold; font-size: var(--fs-xs); color: var(--win-green); letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px;">
+            ${Icons.game(14, 'var(--win-green)')} Learning Language
           </div>
 
           <!-- Clickable Profile Trigger -->
           <button id="btn-hud-profile" class="hud-stat-box" style="color: var(--win-navy); cursor: pointer;" title="Open Profile">
-            👤 <span>${profile.name}</span>
+            ${Icons.user(14, 'var(--win-navy)')} <span>${profile.name}</span>
           </button>
 
           <!-- Level & XP Box -->
           <button id="btn-hud-stats" class="hud-stat-box" style="color: var(--win-green); cursor: pointer;" title="View Stats">
-            ⭐ <span>LVL ${profile.current_level}</span> (${profile.total_xp} XP)
+            ${Icons.star(14, '#f39c12')} <span>LVL ${profile.current_level}</span> (${profile.total_xp} XP)
           </button>
         </div>
 
         <div style="display: flex; align-items: center; gap: 8px;">
           <div class="hud-stat-box" style="color: #d9534f;">
-            🔥 <span>${profile.streak_days} ${profile.streak_days === 1 ? 'DAY' : 'DAYS'}</span>
+            ${Icons.fire(14, '#d9534f')} <span>${profile.streak_days} ${profile.streak_days === 1 ? 'DAY' : 'DAYS'}</span>
           </div>
         </div>
       </header>

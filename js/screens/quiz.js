@@ -9,6 +9,7 @@ import { Speech } from '../utils/speech.js';
 import { QuizEngine } from '../engine/quiz-engine.js';
 import { QuestionRenderers } from '../engine/question-renderers.js';
 import { Dialog } from '../components/dialog.js';
+import { Icons } from '../utils/icons.js';
 
 export const QuizScreen = {
   render(container, router, { lesson }) {
@@ -33,10 +34,10 @@ export const QuizScreen = {
             
             <!-- Window Titlebar with Live Timer -->
             <div class="win-titlebar">
-              <span>🎮 QUIZ: ${lesson.title.toUpperCase()}</span>
+              <span style="display: inline-flex; align-items: center; gap: 6px;">${Icons.game(14, 'var(--win-white)')} QUIZ: ${lesson.title.toUpperCase()}</span>
               <div style="display: flex; align-items: center; gap: 12px;">
-                <span id="quiz-live-timer" style="font-family: var(--font-win-mono); font-size: 12px; color: var(--win-yellow); background: #000; padding: 2px 8px; border: 1px solid #fff;">
-                  ⏱️ ${quizState.getFormattedTime()}
+                <span id="quiz-live-timer" style="font-family: var(--font-win-sans); font-size: 12px; color: var(--win-yellow); background: #000; padding: 2px 8px; border: 1px solid #fff; display: inline-flex; align-items: center; gap: 4px;">
+                  ${Icons.timer(13, 'var(--win-yellow)')} ${quizState.getFormattedTime()}
                 </span>
                 <button id="btn-quit" class="win-title-btn" title="Quit Quiz">X</button>
               </div>
@@ -46,8 +47,8 @@ export const QuizScreen = {
             <div style="padding: 10px 16px; background-color: var(--win-grey); border-bottom: 2px solid var(--win-shadow-dark);">
               <div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 12px; margin-bottom: 8px;">
                 <span>QUESTION ${currentNum} OF ${total}</span>
-                <span style="color: var(--win-navy);">
-                  SCORE: ${quizState.score} PTS &nbsp;|&nbsp; ${Array(quizState.lives).fill('❤️').join(' ')}
+                <span style="color: var(--win-navy); display: inline-flex; align-items: center; gap: 4px;">
+                  SCORE: ${quizState.score} PTS &nbsp;|&nbsp; ${Array(quizState.lives).fill(Icons.heart(14, '#e74c3c')).join(' ')}
                 </span>
               </div>
 
@@ -70,21 +71,21 @@ export const QuizScreen = {
               <!-- Clean Question Prompt Card -->
               <div class="question-prompt-card">
                 <div class="question-prompt-text">
-                  "${q.question}"
+                  ${q.question}
                 </div>
                 <div style="display: flex; gap: 6px; flex-wrap: nowrap;">
                   <button id="btn-read-prompt" class="btn-speaker" title="Listen Normal Speed">
-                    🔊 <span style="font-size:11px; font-weight:bold;">Listen</span>
+                    ${Icons.speaker(13, 'currentColor')} <span style="font-size:11px; font-weight:bold;">Listen</span>
                   </button>
                   <button id="btn-slow-prompt" class="btn-speaker" title="Listen Slow Speed">
-                    🐢 <span style="font-size:11px; font-weight:bold;">Slow</span>
+                    ${Icons.slow(13, 'currentColor')} <span style="font-size:11px; font-weight:bold;">Slow</span>
                   </button>
                 </div>
               </div>
 
               <!-- Inline Non-Blocking Collapsible Hint Box -->
-              <div id="inline-hint-box" style="display: none; background-color: #ffffcc; border: 1px dashed #cc9900; padding: 10px; font-size: 12px; color: #333; margin-top: 8px;">
-                💡 <strong>Hint:</strong> ${q.explanation || 'Read the prompt options carefully!'}
+              <div id="inline-hint-box" style="display: none; background-color: #ffffcc; border: 1px dashed #cc9900; padding: 10px; font-size: 13px; line-height: 1.4; color: #333; margin-top: 8px;">
+                ${Icons.hint(14, '#f39c12')} <strong>Hint:</strong> ${q.explanation || 'Read the prompt options carefully!'}
               </div>
 
               <!-- Render Target Container -->
@@ -98,7 +99,7 @@ export const QuizScreen = {
             <!-- Fixed Bottom Action Bar -->
             <div class="window-footer-fixed">
               <button id="btn-hint" class="win-btn" style="font-size: var(--fs-sm); border-style: dashed;">
-                💡 Hint
+                ${Icons.hint(14, '#f39c12')} Hint
               </button>
               <button id="btn-submit" class="win-btn win-btn-navy win-btn-disabled" style="font-size: var(--fs-base); padding: 12px 32px;">
                 CHECK ANSWER ↵
@@ -114,7 +115,7 @@ export const QuizScreen = {
       const timerEl = container.querySelector('#quiz-live-timer');
       timerInterval = setInterval(() => {
         if (timerEl) {
-          timerEl.textContent = `⏱️ ${quizState.getFormattedTime()}`;
+          timerEl.innerHTML = `${Icons.timer(13, 'var(--win-yellow)')} ${quizState.getFormattedTime()}`;
         }
       }, 1000);
 
@@ -133,7 +134,7 @@ export const QuizScreen = {
         Dialog.show({
           title: 'QUIT QUIZ?',
           message: 'Are you sure you want to quit this quiz? Progress will be lost.',
-          icon: '❓',
+          icon: Icons.question(22, '#3498db'),
           cancelText: 'Resume',
           okText: 'Quit Quiz',
           onOk: () => {
@@ -145,7 +146,9 @@ export const QuizScreen = {
 
       // Non-blocking Inline Hint button toggle
       const hintBox = container.querySelector('#inline-hint-box');
-      container.querySelector('#btn-hint').addEventListener('click', () => {
+      const hintBtn = container.querySelector('#btn-hint');
+      hintBtn.addEventListener('click', () => {
+        if (isFeedbackActive) return;
         SFX.playClick();
         if (hintBox.style.display === 'none') {
           hintBox.style.display = 'block';
@@ -181,18 +184,27 @@ export const QuizScreen = {
           const result = quizState.submitAnswer(isCorrect, userAnswer);
           isFeedbackActive = true;
 
+          // Auto-hide inline hint box to eliminate duplicated hint text
+          hintBox.style.display = 'none';
+          hintBtn.classList.add('win-btn-disabled');
+
+          // Trigger visual option color feedback (Green for correct, Red for selected wrong)
+          if (typeof currentRendererState.showFeedback === 'function') {
+            currentRendererState.showFeedback(isCorrect);
+          }
+
           // Render Inline Feedback Drawer (No intrusive modal overlay!)
           feedbackContainer.innerHTML = `
             <div class="quiz-inline-feedback ${isCorrect ? 'correct' : 'incorrect'}">
               <div style="display: flex; align-items: center; justify-content: space-between;">
-                <div style="font-size: 15px; font-weight: bold; color: ${isCorrect ? 'var(--win-green)' : 'var(--win-red)'};">
-                  ${isCorrect ? '✓ Correct Answer! (+10 XP)' : '✗ Not quite right!'}
+                <div style="font-size: 15px; font-weight: bold; color: ${isCorrect ? 'var(--win-green)' : 'var(--win-red)'}; display: inline-flex; align-items: center; gap: 6px;">
+                  ${isCorrect ? `${Icons.check(16, 'var(--win-green)')} Correct Answer! (+10 XP)` : `${Icons.cross(16, 'var(--win-red)')} Not quite right!`}
                 </div>
-                <div style="font-size: 11px; font-weight: bold; font-family: var(--font-win-mono);">
-                  ${isCorrect ? '🎉 FIRST ATTEMPT BONUS!' : '💔 -1 LIFE'}
+                <div style="font-size: 12px; font-weight: bold; font-family: var(--font-win-sans); display: inline-flex; align-items: center; gap: 4px;">
+                  ${isCorrect ? `${Icons.party(14, '#f39c12')} FIRST ATTEMPT BONUS!` : `${Icons.heartBroken(14, '#d9534f')} -1 LIFE`}
                 </div>
               </div>
-              <div style="font-size: 13px; color: #333; line-height: 1.4;">
+              <div style="font-size: 14px; color: #333; line-height: 1.5; margin-top: 2px;">
                 ${result.explanation || (isCorrect ? 'Great job on this concept!' : 'Review the rule and try again next time.')}
               </div>
             </div>
