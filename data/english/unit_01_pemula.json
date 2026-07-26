@@ -1,0 +1,104 @@
+{
+  "id": "sec_01",
+  "title": "Unit 1: Beginner Greetings & Basics",
+  "level": "Pemula",
+  "difficulty": "easy",
+  "description": "Master everyday English phrases and basic introductions.",
+  "lessons": [
+    {
+      "id": "lesson_01",
+      "title": "Basic Greetings",
+      "section": "sec_01",
+      "difficulty": "easy",
+      "explanation": {
+        "rule": "Use 'Hello' or 'Good morning' to greet people formally. Use 'Hi' or 'Hey' with friends.",
+        "examples": [
+          {
+            "correct": "Good morning! How are you?",
+            "incorrect": "Good night! How are you? (at 9am)",
+            "note": "'Good night' is only used when leaving or going to sleep."
+          }
+        ],
+        "context": "Use every morning when meeting colleagues or friends."
+      },
+      "quiz": [
+        {
+          "id": "q1_1",
+          "type": "multiple_choice",
+          "question": "What is the polite greeting in the morning?",
+          "options": ["Good night", "Good morning", "Goodbye", "See you"],
+          "correct_answer": "Good morning",
+          "explanation": "Use 'Good morning' from sunrise until noon."
+        },
+        {
+          "id": "q1_2",
+          "type": "word_order",
+          "question": "Arrange the words to say hello politely:",
+          "words": ["you", "are", "How", "today", "?"],
+          "correct_answer": ["How", "are", "you", "today", "?"],
+          "explanation": "Standard question order: Question Word + Verb + Subject + Time."
+        },
+        {
+          "id": "q1_3",
+          "type": "fill_text",
+          "question": "Type the missing word: 'Nice to ____ you!'",
+          "correct_answer": "meet",
+          "explanation": "'Nice to meet you' is the standard polite phrase when meeting someone."
+        },
+        {
+          "id": "q1_4",
+          "type": "word_match",
+          "question": "Match the English greeting with its Indonesian translation:",
+          "pairs": [
+            { "left": "Good morning", "right": "Selamat pagi" },
+            { "left": "Good evening", "right": "Selamat malam" },
+            { "left": "Nice to meet you", "right": "Senang bertemu denganmu" }
+          ],
+          "explanation": "Greetings pair accurately with their day context."
+        }
+      ]
+    },
+    {
+      "id": "lesson_02",
+      "title": "Self Introductions",
+      "section": "sec_01",
+      "difficulty": "easy",
+      "explanation": {
+        "rule": "State your name using 'I am [Name]' or 'My name is [Name]'. Use 'I live in [City]'.",
+        "examples": [
+          {
+            "correct": "My name is Sarah. I live in Jakarta.",
+            "incorrect": "My name are Sarah. I living in Jakarta.",
+            "note": "'My name' is singular, so use 'is', not 'are'."
+          }
+        ],
+        "context": "Use when meeting someone for the first time."
+      },
+      "quiz": [
+        {
+          "id": "q2_1",
+          "type": "multiple_choice",
+          "question": "Choose the correct sentence to introduce yourself:",
+          "options": ["I am name Alex", "My name is Alex", "My name are Alex", "I is Alex"],
+          "correct_answer": "My name is Alex",
+          "explanation": "'My name' is singular third-person, so it takes 'is'."
+        },
+        {
+          "id": "q2_2",
+          "type": "word_order",
+          "question": "Arrange the words to state your home city:",
+          "words": ["live", "Jakarta", "I", "in"],
+          "correct_answer": ["I", "live", "in", "Jakarta"],
+          "explanation": "Subject + Verb + Preposition + Place."
+        },
+        {
+          "id": "q2_3",
+          "type": "fill_text",
+          "question": "Type the correct verb: 'I ____ 20 years old.'",
+          "correct_answer": "am",
+          "explanation": "In English, we say 'I am [age] years old' (verb to be)."
+        }
+      ]
+    }
+  ]
+}

@@ -12,18 +12,17 @@ export const MapScreen = {
     const profile = Progress.getProfile();
     const lessons = data.lessons;
 
-    // Exact Node Center Coordinates (cx, cy) on a 1240px x 380px canvas
-    const nodeCenters = [
-      { cx: 120, cy: 150 },
-      { cx: 320, cy: 230 },
-      { cx: 520, cy: 130 },
-      { cx: 720, cy: 230 },
-      { cx: 920, cy: 130 },
-      { cx: 1120, cy: 230 }
-    ];
+    // Dynamically calculate node centers for N lessons on a wavy S-curve
+    const nodeCenters = lessons.map((_, idx) => {
+      const cx = 120 + idx * 200;
+      const cy = idx % 2 === 0 ? 150 : 230;
+      return { cx, cy };
+    });
 
-    // Build mathematically perfect S-curve path string
-    let pathD = `M ${nodeCenters[0].cx} ${nodeCenters[0].cy}`;
+    const stageWidth = Math.max(1240, lessons.length * 200 + 40);
+
+    // Build mathematically perfect S-curve path string dynamically
+    let pathD = nodeCenters.length > 0 ? `M ${nodeCenters[0].cx} ${nodeCenters[0].cy}` : '';
     for (let i = 0; i < nodeCenters.length - 1; i++) {
       const p1 = nodeCenters[i];
       const p2 = nodeCenters[i + 1];
@@ -46,10 +45,10 @@ export const MapScreen = {
 
         <!-- Horizontal Overworld Map Canvas -->
         <div class="map-viewport-horizontal" id="map-viewport">
-          <div class="map-horizontal-stage" id="map-stage" style="width: 1240px; height: 380px; position: relative;">
+          <div class="map-horizontal-stage" id="map-stage" style="width: ${stageWidth}px; height: 380px; position: relative;">
             
             <!-- Dynamic SVG Path Connecting Line -->
-            <svg class="map-svg-horizontal" style="width: 1240px; height: 380px; position: absolute; top:0; left:0;" viewBox="0 0 1240 380">
+            <svg class="map-svg-horizontal" style="width: ${stageWidth}px; height: 380px; position: absolute; top:0; left:0;" viewBox="0 0 ${stageWidth} 380">
               <!-- Dark Path Drop Shadow -->
               <path d="${pathD}" stroke="rgba(0, 0, 0, 0.4)" stroke-width="12" stroke-linecap="round" fill="none"/>
               <!-- Yellow Dashed Smooth Path -->
@@ -58,22 +57,22 @@ export const MapScreen = {
 
             <!-- Map Nodes -->
             ${lessons.map((lesson, idx) => {
-      const isCompleted = profile.completed_lessons.includes(lesson.id);
-      const isUnlocked = Progress.isLessonUnlocked(lesson.id, lessons);
-      const isActive = isUnlocked && !isCompleted;
-      const center = nodeCoordsOrFallback(nodeCenters, idx);
+              const isCompleted = profile.completed_lessons.includes(lesson.id);
+              const isUnlocked = Progress.isLessonUnlocked(lesson.id, lessons);
+              const isActive = isUnlocked && !isCompleted;
+              const center = nodeCenters[idx];
 
-      let nodeClass = 'locked';
-      let icon = '🔒';
-      if (isCompleted) {
-        nodeClass = 'completed';
-        icon = Icons.check(18, 'var(--win-black)');
-      } else if (isActive) {
-        nodeClass = 'active';
-        icon = Icons.star(18, '#ffffff');
-      }
+              let nodeClass = 'locked';
+              let icon = '🔒';
+              if (isCompleted) {
+                nodeClass = 'completed';
+                icon = Icons.check(18, 'var(--win-black)');
+              } else if (isActive) {
+                nodeClass = 'active';
+                icon = Icons.star(18, '#ffffff');
+              }
 
-      return `
+              return `
                 <div class="map-node-absolute ${nodeClass}" data-lesson-id="${lesson.id}" data-node-idx="${idx}"
                      style="left: ${center.cx - 32}px; top: ${center.cy - 32}px;">
                   ${icon}
@@ -87,7 +86,7 @@ export const MapScreen = {
                   <div class="node-label">0${idx + 1}. ${lesson.title}</div>
                 </div>
               `;
-    }).join('')}
+            }).join('')}
 
             <!-- Floating Duolingo-style Popover Container -->
             <div id="node-popover-container"></div>

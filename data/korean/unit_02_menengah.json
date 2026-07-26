@@ -1,0 +1,89 @@
+{
+  "id": "kr_sec_02",
+  "title": "Unit 2: Essential Expressions & Food (음식과 표현)",
+  "level": "Menengah",
+  "difficulty": "medium",
+  "description": "Master polite sentence endings and ordering food in Korean.",
+  "lessons": [
+    {
+      "id": "kr_lesson_03",
+      "title": "Ordering Food (주세요)",
+      "section": "kr_sec_02",
+      "difficulty": "medium",
+      "explanation": {
+        "rule": "To order food or ask for an item, say '[Item] 주세요' ([Item] juseyo = Please give me [Item]).",
+        "examples": [
+          {
+            "correct": "비빔밥 주세요. (Please give me Bibimbap.)",
+            "incorrect": "비빔밥 줘. (impolite to staff)",
+            "note": "'주세요' (Juseyo) is essential for ordering at restaurants."
+          }
+        ],
+        "context": "Ordering food in Korean restaurants or cafes."
+      },
+      "quiz": [
+        {
+          "id": "kr_q3_1",
+          "type": "multiple_choice",
+          "question": "What phrase means 'Please give me...' when ordering?",
+          "options": ["주세요", "없어요", "있어요", "가세요"],
+          "correct_answer": "주세요",
+          "explanation": "'주세요' (Juseyo) means 'Please give me'."
+        },
+        {
+          "id": "kr_q3_2",
+          "type": "word_order",
+          "question": "Arrange the words to order Kimchi and Water:",
+          "words": ["주세요", "물하고", "김치"],
+          "correct_answer": ["김치", "물하고", "주세요"],
+          "explanation": "Item (김치 물하고) + Verb phrase (주세요)."
+        },
+        {
+          "id": "kr_q3_3",
+          "type": "word_match",
+          "question": "Match Korean food terms with Indonesian translations:",
+          "pairs": [
+            { "left": "물", "right": "Air minum" },
+            { "left": "밥", "right": "Nasi / Makanan" },
+            { "left": "주세요", "right": "Tolong berikan" }
+          ],
+          "explanation": "Restaurant vocabulary."
+        }
+      ]
+    },
+    {
+      "id": "kr_lesson_04",
+      "title": "Expressing Likes (좋아해요)",
+      "section": "kr_sec_02",
+      "difficulty": "medium",
+      "explanation": {
+        "rule": "Use '[Noun]을/를 좋아해요' to say 'I like [Noun]'. Use '맛있어요' for 'It is delicious'.",
+        "examples": [
+          {
+            "correct": "한국 음식을 좋아해요. (I like Korean food.)",
+            "incorrect": "한국 음식 좋아.",
+            "note": "'맛있어요' (Masisseoyo) means 'It's delicious!'."
+          }
+        ],
+        "context": "Talking about food preferences and hobbies."
+      },
+      "quiz": [
+        {
+          "id": "kr_q4_1",
+          "type": "multiple_choice",
+          "question": "What does '맛있어요' (Masisseoyo) mean?",
+          "options": ["It is spicy", "It is delicious", "It is expensive", "It is cold"],
+          "correct_answer": "It is delicious",
+          "explanation": "'맛있어요' means delicious."
+        },
+        {
+          "id": "kr_q4_2",
+          "type": "fill_text",
+          "question": "Type the word for 'Delicious': '이 음식 정말 ____요!'",
+          "correct_answer": "맛있어",
+          "explanation": "'맛있어요' (Masisseoyo) is used to compliment food."
+        }
+      ]
+    }
+  ]
+}

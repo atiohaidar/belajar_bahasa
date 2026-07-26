@@ -1,0 +1,162 @@
+[
+  {
+    "id": "kr_lesson_01",
+    "title": "Korean Greetings (안녕하세요)",
+    "section": "kr_sec_01",
+    "difficulty": "easy",
+    "explanation": {
+      "rule": "Use '안녕하세요' (Annyeonghaseyo) to say hello politely to anyone in Korea.",
+      "examples": [
+        {
+          "correct": "안녕하세요! 반갑습니다.",
+          "incorrect": "안녕! (to an elder or teacher)",
+          "note": "'안녕' (Annyeong) is casual and only used with close friends or younger people."
+        }
+      ],
+      "context": "The standard polite greeting used throughout Korea."
+    },
+    "quiz": [
+      {
+        "id": "kr_q1_1",
+        "type": "multiple_choice",
+        "question": "What is the polite way to say 'Hello' in Korean?",
+        "options": ["감사합니다", "안녕하세요", "죄송합니다", "안녕히 계세요"],
+        "correct_answer": "안녕하세요",
+        "explanation": "'안녕하세요' (Annyeonghaseyo) is the standard polite greeting."
+      },
+      {
+        "id": "kr_q1_2",
+        "type": "word_order",
+        "question": "Arrange the words to say 'Hello, nice to meet you':",
+        "words": ["반갑습니다", "안녕하세요", "!"],
+        "correct_answer": ["안녕하세요", "반갑습니다", "!"],
+        "explanation": "Greeting first (안녕하세요), followed by 'nice to meet you' (반갑습니다)."
+      },
+      {
+        "id": "kr_q1_3",
+        "type": "word_match",
+        "question": "Match the Korean phrase with its Indonesian meaning:",
+        "pairs": [
+          { "left": "안녕하세요", "right": "Halo / Apa kabar" },
+          { "left": "감사합니다", "right": "Terima kasih" },
+          { "left": "죄송합니다", "right": "Mohon maaf" }
+        ],
+        "explanation": "Basic Korean politeness expressions."
+      }
+    ]
+  },
+  {
+    "id": "kr_lesson_02",
+    "title": "Self Introduction (제 이름은...)",
+    "section": "kr_sec_01",
+    "difficulty": "easy",
+    "explanation": {
+      "rule": "Introduce yourself using '[Name]입니다' (I am [Name]) or '제 이름은 [Name]입니다' (My name is [Name]).",
+      "examples": [
+        {
+          "correct": "저는 지민입니다.",
+          "incorrect": "저 이름 지민.",
+          "note": "Use '입니다' (imnida) at the end of sentences for polite formality."
+        }
+      ],
+      "context": "Used when meeting people for the first time."
+    },
+    "quiz": [
+      {
+        "id": "kr_q2_1",
+        "type": "multiple_choice",
+        "question": "How do you say 'Thank you' in polite Korean?",
+        "options": ["미안해요", "감사합니다", "괜찮아요", "네"],
+        "correct_answer": "감사합니다",
+        "explanation": "'감사합니다' (Gamsahamnida) means thank you."
+      },
+      {
+        "id": "kr_q2_2",
+        "type": "fill_text",
+        "question": "Type the polite suffix for 'I am': '저는 수지____'",
+        "correct_answer": "입니다",
+        "explanation": "'입니다' (imnida) means 'is / am / are' in formal polite speech."
+      }
+    ]
+  },
+  {
+    "id": "kr_lesson_03",
+    "title": "Ordering Food (주세요)",
+    "section": "kr_sec_02",
+    "difficulty": "medium",
+    "explanation": {
+      "rule": "To order food or ask for an item, say '[Item] 주세요' ([Item] juseyo = Please give me [Item]).",
+      "examples": [
+        {
+          "correct": "비빔밥 주세요. (Please give me Bibimbap.)",
+          "incorrect": "비빔밥 줘. (impolite to staff)",
+          "note": "'주세요' (Juseyo) is essential for ordering at restaurants."
+        }
+      ],
+      "context": "Ordering food in Korean restaurants or cafes."
+    },
+    "quiz": [
+      {
+        "id": "kr_q3_1",
+        "type": "multiple_choice",
+        "question": "What phrase means 'Please give me...' when ordering?",
+        "options": ["주세요", "없어요", "있어요", "가세요"],
+        "correct_answer": "주세요",
+        "explanation": "'주세요' (Juseyo) means 'Please give me'."
+      },
+      {
+        "id": "kr_q3_2",
+        "type": "word_order",
+        "question": "Arrange the words to order Kimchi and Water:",
+        "words": ["주세요", "물하고", "김치"],
+        "correct_answer": ["김치", "물하고", "주세요"],
+        "explanation": "Item (김치 물하고) + Verb phrase (주세요)."
+      },
+      {
+        "id": "kr_q3_3",
+        "type": "word_match",
+        "question": "Match Korean food terms with Indonesian translations:",
+        "pairs": [
+          { "left": "물", "right": "Air minum" },
+          { "left": "밥", "right": "Nasi / Makanan" },
+          { "left": "주세요", "right": "Tolong berikan" }
+        ],
+        "explanation": "Restaurant vocabulary."
+      }
+    ]
+  },
+  {
+    "id": "kr_lesson_04",
+    "title": "Expressing Likes (좋아해요)",
+    "section": "kr_sec_02",
+    "difficulty": "medium",
+    "explanation": {
+      "rule": "Use '[Noun]을/를 좋아해요' to say 'I like [Noun]'. Use '맛있어요' for 'It is delicious'.",
+      "examples": [
+        {
+          "correct": "한국 음식을 좋아해요. (I like Korean food.)",
+          "incorrect": "한국 음식 좋아.",
+          "note": "'맛있어요' (Masisseoyo) means 'It's delicious!'."
+        }
+      ],
+      "context": "Talking about food preferences and hobbies."
+    },
+    "quiz": [
+      {
+        "id": "kr_q4_1",
+        "type": "multiple_choice",
+        "question": "What does '맛있어요' (Masisseoyo) mean?",
+        "options": ["It is spicy", "It is delicious", "It is expensive", "It is cold"],
+        "correct_answer": "It is delicious",
+        "explanation": "'맛있어요' means delicious."
+      },
+      {
+        "id": "kr_q4_2",
+        "type": "fill_text",
+        "question": "Type the word for 'Delicious': '이 음식 정말 ____요!'",
+        "correct_answer": "맛있어",
+        "explanation": "'맛있어요' (Masisseoyo) is used to compliment food."
+      }
+    ]
+  }
+]

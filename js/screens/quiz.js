@@ -13,17 +13,36 @@ import { Icons } from '../utils/icons.js';
 
 export const QuizScreen = {
   render(container, router, { lesson }) {
-    const quizState = new QuizEngine(lesson);
+    // Restore session if available, otherwise create new
+    const restored = QuizEngine.loadSession(lesson);
+    const quizState = restored || new QuizEngine(lesson);
+
     let currentRendererState = null;
+    let activeRendererCleanup = null;
     let isFeedbackActive = false;
     let timerInterval = null;
 
     const cleanup = () => {
       if (timerInterval) clearInterval(timerInterval);
+      if (typeof activeRendererCleanup === 'function') {
+        activeRendererCleanup();
+        activeRendererCleanup = null;
+      }
     };
 
+    router.setCleanup(() => {
+      cleanup();
+    });
+
     const renderCurrentQuestion = () => {
+      if (typeof activeRendererCleanup === 'function') {
+        activeRendererCleanup();
+        activeRendererCleanup = null;
+      }
+
       isFeedbackActive = false;
+      quizState.saveSession();
+
       const q = quizState.getCurrentQuestion();
       const total = quizState.getTotalQuestions();
       const currentNum = quizState.currentIndex + 1;
@@ -55,13 +74,13 @@ export const QuizScreen = {
               <!-- Segmented Colored Progress Bar -->
               <div class="win-progress-trough">
                 ${Array(total).fill(0).map((_, i) => {
-        const outcome = quizState.questionOutcomes[i];
-        let segClass = 'empty';
-        if (outcome === 'correct') segClass = 'correct';
-        else if (outcome === 'incorrect') segClass = 'incorrect';
-        else if (i === quizState.currentIndex) segClass = 'active';
-        return `<div class="win-progress-segment ${segClass}"></div>`;
-      }).join('')}
+                  const outcome = quizState.questionOutcomes[i];
+                  let segClass = 'empty';
+                  if (outcome === 'correct') segClass = 'correct';
+                  else if (outcome === 'incorrect') segClass = 'incorrect';
+                  else if (i === quizState.currentIndex) segClass = 'active';
+                  return `<div class="win-progress-segment ${segClass}"></div>`;
+                }).join('')}
               </div>
             </div>
 
@@ -119,13 +138,15 @@ export const QuizScreen = {
         }
       }, 1000);
 
+      const speechLang = (router && router.data && router.data.courseInfo) ? router.data.courseInfo.speechLang : 'en-US';
+
       // Read audio buttons
       container.querySelector('#btn-read-prompt').addEventListener('click', () => {
-        Speech.speak(q.question);
+        Speech.speak(q.question, speechLang);
       });
 
       container.querySelector('#btn-slow-prompt').addEventListener('click', () => {
-        Speech.speakSlow(q.question);
+        Speech.speakSlow(q.question, speechLang);
       });
 
       // Quit button with confirmation
@@ -139,6 +160,7 @@ export const QuizScreen = {
           okText: 'Quit Quiz',
           onOk: () => {
             cleanup();
+            quizState.clearSession();
             router.navigate('map');
           }
         });
@@ -162,8 +184,11 @@ export const QuizScreen = {
       const feedbackContainer = container.querySelector('#feedback-drawer-container');
 
       // Dispatch to Modular Renderers
-      QuestionRenderers.render(q, renderTarget, (state) => {
+      activeRendererCleanup = QuestionRenderers.render(q, renderTarget, (state) => {
         currentRendererState = state;
+        if (state.cleanup) {
+          activeRendererCleanup = state.cleanup;
+        }
         if (!isFeedbackActive) {
           if (state.isReady) {
             submitBtn.classList.remove('win-btn-disabled');
@@ -183,6 +208,7 @@ export const QuizScreen = {
           const userAnswer = currentRendererState.getUserAnswer();
           const result = quizState.submitAnswer(isCorrect, userAnswer);
           isFeedbackActive = true;
+          quizState.saveSession();
 
           // Auto-hide inline hint box to eliminate duplicated hint text
           hintBox.style.display = 'none';

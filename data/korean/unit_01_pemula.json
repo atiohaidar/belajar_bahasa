@@ -1,0 +1,89 @@
+{
+  "id": "kr_sec_01",
+  "title": "Unit 1: Hangul & Basic Greetings (한글과 인사)",
+  "level": "Pemula",
+  "difficulty": "easy",
+  "description": "Learn basic Hangul sounds and polite Korean greetings.",
+  "lessons": [
+    {
+      "id": "kr_lesson_01",
+      "title": "Korean Greetings (안녕하세요)",
+      "section": "kr_sec_01",
+      "difficulty": "easy",
+      "explanation": {
+        "rule": "Use '안녕하세요' (Annyeonghaseyo) to say hello politely to anyone in Korea.",
+        "examples": [
+          {
+            "correct": "안녕하세요! 반갑습니다.",
+            "incorrect": "안녕! (to an elder or teacher)",
+            "note": "'안녕' (Annyeong) is casual and only used with close friends or younger people."
+          }
+        ],
+        "context": "The standard polite greeting used throughout Korea."
+      },
+      "quiz": [
+        {
+          "id": "kr_q1_1",
+          "type": "multiple_choice",
+          "question": "What is the polite way to say 'Hello' in Korean?",
+          "options": ["감사합니다", "안녕하세요", "죄송합니다", "안녕히 계세요"],
+          "correct_answer": "안녕하세요",
+          "explanation": "'안녕하세요' (Annyeonghaseyo) is the standard polite greeting."
+        },
+        {
+          "id": "kr_q1_2",
+          "type": "word_order",
+          "question": "Arrange the words to say 'Hello, nice to meet you':",
+          "words": ["반갑습니다", "안녕하세요", "!"],
+          "correct_answer": ["안녕하세요", "반갑습니다", "!"],
+          "explanation": "Greeting first (안녕하세요), followed by 'nice to meet you' (반갑습니다)."
+        },
+        {
+          "id": "kr_q1_3",
+          "type": "word_match",
+          "question": "Match the Korean phrase with its Indonesian meaning:",
+          "pairs": [
+            { "left": "안녕하세요", "right": "Halo / Apa kabar" },
+            { "left": "감사합니다", "right": "Terima kasih" },
+            { "left": "죄송합니다", "right": "Mohon maaf" }
+          ],
+          "explanation": "Basic Korean politeness expressions."
+        }
+      ]
+    },
+    {
+      "id": "kr_lesson_02",
+      "title": "Self Introduction (제 이름은...)",
+      "section": "kr_sec_01",
+      "difficulty": "easy",
+      "explanation": {
+        "rule": "Introduce yourself using '[Name]입니다' (I am [Name]) or '제 이름은 [Name]입니다' (My name is [Name]).",
+        "examples": [
+          {
+            "correct": "저는 지민입니다.",
+            "incorrect": "저 이름 지민.",
+            "note": "Use '입니다' (imnida) at the end of sentences for polite formality."
+          }
+        ],
+        "context": "Used when meeting people for the first time."
+      },
+      "quiz": [
+        {
+          "id": "kr_q2_1",
+          "type": "multiple_choice",
+          "question": "How do you say 'Thank you' in polite Korean?",
+          "options": ["미안해요", "감사합니다", "괜찮아요", "네"],
+          "correct_answer": "감사합니다",
+          "explanation": "'감사합니다' (Gamsahamnida) means thank you."
+        },
+        {
+          "id": "kr_q2_2",
+          "type": "fill_text",
+          "question": "Type the polite suffix for 'I am': '저는 수지____'",
+          "correct_answer": "입니다",
+          "explanation": "'입니다' (imnida) means 'is / am / are' in formal polite speech."
+        }
+      ]
+    }
+  ]
+}

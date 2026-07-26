@@ -1,0 +1,88 @@
+{
+  "id": "sec_02",
+  "title": "Unit 2: Present Simple & Daily Routines",
+  "level": "Menengah",
+  "difficulty": "medium",
+  "description": "Learn rules for habits, daily verbs, and sentence structures.",
+  "lessons": [
+    {
+      "id": "lesson_03",
+      "title": "Present Simple Tense",
+      "section": "sec_02",
+      "difficulty": "medium",
+      "explanation": {
+        "rule": "Use Present Simple for daily habits and facts. Add '-s' or '-es' for He/She/It.",
+        "examples": [
+          {
+            "correct": "She plays tennis every Saturday.",
+            "incorrect": "She play tennis every Saturday.",
+            "note": "Third person singular (She) requires 's' on the verb."
+          }
+        ],
+        "context": "Use for routine actions, schedules, and general truths."
+      },
+      "quiz": [
+        {
+          "id": "q3_1",
+          "type": "multiple_choice",
+          "question": "He _____ (to eat) breakfast at 7 AM every day.",
+          "options": ["eat", "eats", "is eating", "ate"],
+          "correct_answer": "eats",
+          "explanation": "'He' takes verb + 's' in Present Simple."
+        },
+        {
+          "id": "q3_2",
+          "type": "word_order",
+          "question": "Arrange the sentence for a daily habit:",
+          "words": ["English", "study", "every", "I", "day"],
+          "correct_answer": ["I", "study", "English", "every", "day"],
+          "explanation": "Subject (I) + Verb (study) + Object (English) + Time (every day)."
+        },
+        {
+          "id": "q3_3",
+          "type": "fill_text",
+          "question": "Type the correct negative form: 'They ____ not like coffee.'",
+          "correct_answer": "do",
+          "explanation": "Use 'do not' for They/We/You/I in Present Simple negative."
+        }
+      ]
+    },
+    {
+      "id": "lesson_04",
+      "title": "Daily Routine Verbs",
+      "section": "sec_02",
+      "difficulty": "medium",
+      "explanation": {
+        "rule": "Common routine verbs include: wake up, drink coffee, go to work, go to bed.",
+        "examples": [
+          {
+            "correct": "I wake up at 6 AM.",
+            "incorrect": "I am wake up at 6 AM.",
+            "note": "Do not add 'am' before routine action verbs."
+          }
+        ],
+        "context": "Describing your daily schedule."
+      },
+      "quiz": [
+        {
+          "id": "q4_1",
+          "type": "word_match",
+          "question": "Match the English verb with its daily action:",
+          "pairs": [
+            { "left": "Wake up", "right": "Bangun tidur" },
+            { "left": "Go to bed", "right": "Pergi tidur" },
+            { "left": "Have lunch", "right": "Makan siang" }
+          ],
+          "explanation": "Daily routine phrasal verbs pair with their Indonesian equivalents."
+        },
+        {
+          "id": "q4_2",
+          "type": "fill_text",
+          "question": "Type the missing preposition: 'I go __ school by bus.'",
+          "correct_answer": "to",
+          "explanation": "'Go to [place]' indicates movement toward a destination."
+        }
+      ]
+    }
+  ]
+}

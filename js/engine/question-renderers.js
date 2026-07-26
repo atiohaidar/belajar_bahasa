@@ -43,8 +43,14 @@ export const QuestionRenderers = {
 
     let selectedAnswer = null;
     const optionButtons = [];
-
     let keyHandler = null;
+
+    const detachKeyHandler = () => {
+      if (keyHandler) {
+        document.removeEventListener('keydown', keyHandler);
+        keyHandler = null;
+      }
+    };
 
     const selectOption = (optText, btn) => {
       SFX.playClick();
@@ -55,8 +61,9 @@ export const QuestionRenderers = {
         isReady: true,
         getUserAnswer: () => selectedAnswer,
         checkCorrect: () => selectedAnswer === q.correct_answer,
+        cleanup: detachKeyHandler,
         showFeedback: (isCorrect) => {
-          if (keyHandler) document.removeEventListener('keydown', keyHandler);
+          detachKeyHandler();
           optionButtons.forEach(item => {
             item.btn.classList.remove('selected', 'pressed');
             item.btn.style.pointerEvents = 'none';
@@ -104,6 +111,7 @@ export const QuestionRenderers = {
     document.addEventListener('keydown', keyHandler, { once: false });
 
     container.appendChild(wrapper);
+    return detachKeyHandler;
   },
 
   /* ------------------------------------------------------------------------

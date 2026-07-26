@@ -1,0 +1,20 @@
+{
+  "courseId": "korean",
+  "name": "Korean Course (한국어)",
+  "units": [
+    {
+      "id": "kr_sec_01",
+      "title": "Unit 1: Hangul & Basic Greetings (한글과 인사)",
+      "level": "Pemula",
+      "difficulty": "easy",
+      "file": "unit_01_pemula.json"
+    },
+    {
+      "id": "kr_sec_02",
+      "title": "Unit 2: Essential Expressions & Food (음식과 표현)",
+      "level": "Menengah",
+      "difficulty": "medium",
+      "file": "unit_02_menengah.json"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "courseId": "english",
+  "name": "English Course",
+  "units": [
+    {
+      "id": "sec_01",
+      "title": "Unit 1: Beginner Greetings & Basics",
+      "level": "Pemula",
+      "difficulty": "easy",
+      "file": "unit_01_pemula.json"
+    },
+    {
+      "id": "sec_02",
+      "title": "Unit 2: Present Simple & Daily Routines",
+      "level": "Menengah",
+      "difficulty": "medium",
+      "file": "unit_02_menengah.json"
+    },
+    {
+      "id": "sec_03",
+      "title": "Unit 3: Phrasal Verbs & Prepositions",
+      "level": "Mahir",
+      "difficulty": "hard",
+      "file": "unit_03_mahir.json"
+    }
+  ]
+}

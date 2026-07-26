@@ -9,6 +9,8 @@ import { ExplanationScreen } from './screens/explanation.js';
 import { QuizScreen } from './screens/quiz.js';
 import { ResultsScreen } from './screens/results.js';
 import { ProfileScreen } from './screens/profile.js';
+import { DataLoader } from './utils/data-loader.js';
+import { Storage } from './utils/storage.js';
 
 export class Router {
   constructor(containerEl, hudEl, gameData) {
@@ -16,9 +18,36 @@ export class Router {
     this.hud = hudEl;
     this.data = gameData;
     this.currentRoute = null;
+    this.cleanupCallback = null;
+  }
+
+  setCleanup(fn) {
+    this.cleanupCallback = fn;
+  }
+
+  async switchCourse(courseId) {
+    try {
+      Storage.updateSelectedCourse(courseId);
+      const courseData = await DataLoader.loadCourseData(courseId);
+      this.data.courseInfo = courseData.courseInfo;
+      this.data.sections = courseData.sections;
+      this.data.lessons = courseData.lessons;
+      this.navigate(this.currentRoute || 'home');
+    } catch (err) {
+      console.error('Failed to switch course:', err);
+    }
   }
 
   navigate(route, params = {}) {
+    if (typeof this.cleanupCallback === 'function') {
+      try {
+        this.cleanupCallback();
+      } catch (err) {
+        console.warn('Error during screen cleanup:', err);
+      }
+      this.cleanupCallback = null;
+    }
+
     this.currentRoute = route;
 
     // Update Top HUD

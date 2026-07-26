@@ -1,0 +1,20 @@
+[
+  {
+    "id": "english",
+    "name": "English",
+    "nativeName": "English",
+    "flag": "🇬🇧",
+    "description": "Master English grammar, vocabulary & everyday conversational rules.",
+    "speechLang": "en-US",
+    "badge": "SCHOLAR"
+  },
+  {
+    "id": "korean",
+    "name": "Korean",
+    "nativeName": "한국어",
+    "flag": "🇰🇷",
+    "description": "Learn Hangul script, basic greetings, polite honorifics & food phrases.",
+    "speechLang": "ko-KR",
+    "badge": "HALLYU"
+  }
+]

@@ -123,6 +123,50 @@ export class QuizEngine {
       timeFormatted
     };
 
+    this.clearSession();
     return this.lastSummary;
+  }
+
+  saveSession() {
+    try {
+      const data = {
+        lessonId: this.lesson.id,
+        currentIndex: this.currentIndex,
+        score: this.score,
+        xpEarned: this.xpEarned,
+        lives: this.lives,
+        answersRecord: this.answersRecord,
+        questionOutcomes: this.questionOutcomes,
+        startTime: this.startTime
+      };
+      sessionStorage.setItem(`active_quiz_${this.lesson.id}`, JSON.stringify(data));
+    } catch (e) {
+      console.warn('Failed to save quiz session:', e);
+    }
+  }
+
+  clearSession() {
+    try {
+      sessionStorage.removeItem(`active_quiz_${this.lesson.id}`);
+    } catch (e) {}
+  }
+
+  static loadSession(lesson) {
+    try {
+      const item = sessionStorage.getItem(`active_quiz_${lesson.id}`);
+      if (!item) return null;
+      const parsed = JSON.parse(item);
+      const instance = new QuizEngine(lesson);
+      instance.currentIndex = parsed.currentIndex || 0;
+      instance.score = parsed.score || 0;
+      instance.xpEarned = parsed.xpEarned || 0;
+      instance.lives = parsed.lives !== undefined ? parsed.lives : 3;
+      instance.answersRecord = parsed.answersRecord || [];
+      instance.questionOutcomes = parsed.questionOutcomes || new Array(lesson.quiz.length).fill(null);
+      instance.startTime = parsed.startTime || Date.now();
+      return instance;
+    } catch (e) {
+      return null;
+    }
   }
 }

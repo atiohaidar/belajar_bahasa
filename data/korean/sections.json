@@ -1,0 +1,16 @@
+[
+  {
+    "id": "kr_sec_01",
+    "title": "Unit 1: Hangul & Basic Greetings (한글과 인사)",
+    "description": "Learn basic Hangul sounds and polite Korean greetings.",
+    "difficulty": "easy",
+    "lessons": ["kr_lesson_01", "kr_lesson_02"]
+  },
+  {
+    "id": "kr_sec_02",
+    "title": "Unit 2: Essential Expressions & Food (음식과 표현)",
+    "description": "Master polite sentence endings and ordering food in Korean.",
+    "difficulty": "medium",
+    "lessons": ["kr_lesson_03", "kr_lesson_04"]
+  }
+]

@@ -91,12 +91,14 @@ export const ExplanationScreen = {
 
     container.querySelector('#btn-close').addEventListener('click', () => router.navigate('map'));
 
+    const speechLang = (router && router.data && router.data.courseInfo) ? router.data.courseInfo.speechLang : 'en-US';
+
     container.querySelector('#btn-audio').addEventListener('click', () => {
-      Speech.speak(exp.rule);
+      Speech.speak(exp.rule, speechLang);
     });
 
     container.querySelector('#btn-slow').addEventListener('click', () => {
-      Speech.speakSlow(exp.rule);
+      Speech.speakSlow(exp.rule, speechLang);
     });
 
     container.querySelector('#btn-start-quiz').addEventListener('click', () => {

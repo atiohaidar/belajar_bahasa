@@ -1,0 +1,89 @@
+{
+  "id": "sec_03",
+  "title": "Unit 3: Phrasal Verbs & Prepositions",
+  "level": "Mahir",
+  "difficulty": "hard",
+  "description": "Master complex phrasal combinations and preposition usage.",
+  "lessons": [
+    {
+      "id": "lesson_05",
+      "title": "Phrasal Verbs: Look",
+      "section": "sec_03",
+      "difficulty": "hard",
+      "explanation": {
+        "rule": "Phrasal verbs combine a verb + preposition to create a new meaning.",
+        "examples": [
+          {
+            "correct": "Please look after my cat.",
+            "incorrect": "Please look up my cat.",
+            "note": "'Look after' = take care of. 'Look up' = search in a dictionary/reference."
+          }
+        ],
+        "context": "Essential for natural English conversation."
+      },
+      "quiz": [
+        {
+          "id": "q5_1",
+          "type": "multiple_choice",
+          "question": "Which phrasal verb means 'to take care of someone'?",
+          "options": ["Look for", "Look up", "Look after", "Look into"],
+          "correct_answer": "Look after",
+          "explanation": "'Look after' means to take care of someone or something."
+        },
+        {
+          "id": "q5_2",
+          "type": "word_order",
+          "question": "Arrange the sentence correctly:",
+          "words": ["up", "word", "the", "Look", "dictionary", "in", "the"],
+          "correct_answer": ["Look", "up", "the", "word", "in", "the", "dictionary"],
+          "explanation": "Look up + Object + in + Location."
+        },
+        {
+          "id": "q5_3",
+          "type": "word_match",
+          "question": "Match the phrasal verb with its meaning:",
+          "pairs": [
+            { "left": "Look after", "right": "Merawat / Menjaga" },
+            { "left": "Look up", "right": "Mencari di kamus" },
+            { "left": "Look for", "right": "Mencari barang hilang" }
+          ],
+          "explanation": "Each preposition changes the meaning of 'look'."
+        }
+      ]
+    },
+    {
+      "id": "lesson_06",
+      "title": "Prepositions of Time & Place",
+      "section": "sec_03",
+      "difficulty": "hard",
+      "explanation": {
+        "rule": "Use 'IN' for years/months/cities. Use 'ON' for days/dates. Use 'AT' for exact times/specific spots.",
+        "examples": [
+          {
+            "correct": "The meeting is at 9 AM on Monday.",
+            "incorrect": "The meeting is in 9 AM in Monday.",
+            "note": "'At' for specific time (9 AM), 'On' for specific day (Monday)."
+          }
+        ],
+        "context": "Specifying precise time and location details."
+      },
+      "quiz": [
+        {
+          "id": "q6_1",
+          "type": "multiple_choice",
+          "question": "I was born _____ 2005.",
+          "options": ["at", "on", "in", "by"],
+          "correct_answer": "in",
+          "explanation": "Use 'in' for years, centuries, and months."
+        },
+        {
+          "id": "q6_2",
+          "type": "fill_text",
+          "question": "Type the correct preposition: 'We will meet __ 3 PM.'",
+          "correct_answer": "at",
+          "explanation": "Use 'at' for specific clock times."
+        }
+      ]
+    }
+  ]
+}
