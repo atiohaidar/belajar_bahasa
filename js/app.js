@@ -37,7 +37,7 @@ async function initApp() {
     // Initialize SPA Router
     const router = new Router(container, hudContainer, gameData);
 
-    // Initialize Custom Win98 Context Menu
+    // Initialize Custom Context Menu
     ContextMenu.init(router);
 
     router.navigate('home');
@@ -46,19 +46,12 @@ async function initApp() {
     console.error('Error loading game data:', err);
     const isFileProtocol = window.location.protocol === 'file:';
     container.innerHTML = `
-      <div class="win-outset" style="padding: 30px; text-align: center; color: white; background-color: #aa0000 !important; max-width: 540px; margin: 40px auto; border: 2px solid #ffffff; box-shadow: 4px 4px 0px #000000;">
-        <h2 style="font-family: var(--font-win-sans); margin: 0 0 10px 0;">SYSTEM FATAL ERROR</h2>
-        <p style="font-size: 14px; margin-bottom: 12px;">Could not load game datasets.</p>
+      <div class="notice" role="alert">
+        <h2>Could not load the lessons</h2>
         ${isFileProtocol ? `
-          <div style="background-color: rgba(0,0,0,0.4); padding: 12px; border: 1px dashed #ffffff; margin: 12px 0; font-size: 12px; text-align: left; line-height: 1.5;">
-            <strong>⚠️ Protocol Restriction:</strong> Browser CORS rules block fetching local JSON files directly via the <code>file://</code> protocol.
-            <br><br>
-            <strong>🛠 Solution:</strong> Please run a local development web server (e.g., Live Server, <code>npx serve .</code>, or <code>python -m http.server</code>) and open <code>http://localhost:XXXX</code>.
-          </div>
-        ` : `<p style="font-size: 12px; background: rgba(0,0,0,0.3); padding: 8px;">${err.message}</p>`}
-        <button onclick="window.location.reload()" class="win-btn" style="margin-top: 15px; padding: 8px 20px; font-weight: bold;">
-          ↻ Retry Initialization
-        </button>
+          <p>Browsers block JSON files opened with <code>file://</code>. Run a local web server (Live Server, <code>npx serve .</code> or <code>python -m http.server</code>) and open <code>http://localhost:XXXX</code>.</p>
+        ` : `<p>${err.message}</p>`}
+        <button onclick="window.location.reload()" class="btn btn-main">Retry</button>
       </div>
     `;
   }

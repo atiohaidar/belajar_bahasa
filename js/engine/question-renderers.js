@@ -27,7 +27,7 @@ export const QuestionRenderers = {
         this.renderWordMatch(question, containerEl, onStateChange);
         break;
       default:
-        containerEl.innerHTML = `<div class="win-outset" style="padding:15px;">Unsupported question type: ${question.type}</div>`;
+        containerEl.innerHTML = `<p class="hint-box">Unsupported question type: ${question.type}</p>`;
     }
   },
 
@@ -36,10 +36,7 @@ export const QuestionRenderers = {
      ------------------------------------------------------------------------ */
   renderMultipleChoice(q, container, onStateChange) {
     const wrapper = document.createElement('div');
-    wrapper.style.display = 'grid';
-    wrapper.style.gridTemplateColumns = 'repeat(2, 1fr)';
-    wrapper.style.gap = '14px';
-    wrapper.style.marginTop = '20px';
+    wrapper.className = 'answers';
 
     let selectedAnswer = null;
     const optionButtons = [];
@@ -69,8 +66,10 @@ export const QuestionRenderers = {
             item.btn.style.pointerEvents = 'none';
             if (item.optText === q.correct_answer) {
               item.btn.classList.add('correct-choice');
+              item.btn.insertAdjacentHTML('beforeend', '<span class="status-label ok">Correct</span>');
             } else if (item.optText === selectedAnswer && !isCorrect) {
               item.btn.classList.add('incorrect-choice');
+              item.btn.insertAdjacentHTML('beforeend', '<span class="status-label bad">Incorrect</span>');
             } else {
               item.btn.classList.add('dimmed');
             }
@@ -81,12 +80,8 @@ export const QuestionRenderers = {
 
     q.options.forEach((optText, idx) => {
       const btn = document.createElement('button');
-      btn.className = 'win-btn quiz-answer-btn';
-      btn.style.textAlign = 'left';
-      btn.style.width = '100%';
-      btn.style.padding = '16px';
-      btn.style.fontSize = 'var(--fs-base)';
-      btn.innerHTML = `<span class="opt-prefix">${String.fromCharCode(65 + idx)}.</span> ${optText}`;
+      btn.className = 'quiz-answer-btn';
+      btn.innerHTML = `<span>${optText}</span>`;
 
       btn.addEventListener('click', () => selectOption(optText, btn));
       optionButtons.push({ idx, char: String.fromCharCode(65 + idx), optText, btn });
@@ -115,40 +110,20 @@ export const QuestionRenderers = {
   },
 
   /* ------------------------------------------------------------------------
-     2. Word Ordering (Sentence Builder) Renderer with ↺ Clear Button
+     2. Word Ordering (Sentence Builder) Renderer with Clear Button
      ------------------------------------------------------------------------ */
   renderWordOrder(q, container, onStateChange) {
     const wrapper = document.createElement('div');
-    wrapper.style.display = 'flex';
-    wrapper.style.flexDirection = 'column';
-    wrapper.style.gap = '10px';
-
-    // Header bar with Clear Button
-    const headerBar = document.createElement('div');
-    headerBar.style.display = 'flex';
-    headerBar.style.justifyContent = 'space-between';
-    headerBar.style.alignItems = 'center';
-
-    const tipSpan = document.createElement('span');
-    tipSpan.style.fontFamily = 'var(--font-win-mono)';
-    tipSpan.style.fontSize = '12px';
-    tipSpan.style.fontWeight = 'bold';
-    tipSpan.style.color = 'var(--win-navy)';
-    tipSpan.textContent = 'ARRANGE THE SENTENCE:';
+    wrapper.className = 'word-order';
 
     const clearBtn = document.createElement('button');
-    clearBtn.className = 'win-btn';
-    clearBtn.style.padding = '3px 10px';
-    clearBtn.style.fontSize = '11px';
-    clearBtn.innerHTML = '↺ Clear All';
-
-    headerBar.appendChild(tipSpan);
-    headerBar.appendChild(clearBtn);
+    clearBtn.className = 'btn btn-line word-clear';
+    clearBtn.textContent = 'Clear';
 
     // Dropzone for placed words
     const dropzone = document.createElement('div');
     dropzone.className = 'sentence-dropzone';
-    dropzone.innerHTML = '<span style="color:#808080; font-size:13px;" class="placeholder-tip">Tap words below to arrange...</span>';
+    dropzone.innerHTML = '<span class="placeholder-tip">Tap the words in order</span>';
 
     // Pool of available words
     const pool = document.createElement('div');
@@ -176,12 +151,12 @@ export const QuestionRenderers = {
     const renderPlaced = () => {
       dropzone.innerHTML = '';
       if (placedWords.length === 0) {
-        dropzone.innerHTML = '<span style="color:#808080; font-size:13px;" class="placeholder-tip">Tap words below to arrange...</span>';
+        dropzone.innerHTML = '<span class="placeholder-tip">Tap the words in order</span>';
         return;
       }
 
       placedWords.forEach((word, idx) => {
-        const tile = document.createElement('div');
+        const tile = document.createElement('button');
         tile.className = 'word-tile placed';
         tile.textContent = word;
         tile.addEventListener('click', () => {
@@ -202,7 +177,7 @@ export const QuestionRenderers = {
         const countPlaced = placedWords.filter(w => w === word).length;
 
         if (countPlaced < totalInPool) {
-          const tile = document.createElement('div');
+          const tile = document.createElement('button');
           tile.className = 'word-tile';
           tile.textContent = word;
           tile.addEventListener('click', () => {
@@ -219,9 +194,9 @@ export const QuestionRenderers = {
 
     renderPool();
 
-    wrapper.appendChild(headerBar);
     wrapper.appendChild(dropzone);
     wrapper.appendChild(pool);
+    wrapper.appendChild(clearBtn);
     container.appendChild(wrapper);
   },
 
@@ -230,27 +205,12 @@ export const QuestionRenderers = {
      ------------------------------------------------------------------------ */
   renderFillText(q, container, onStateChange) {
     const wrapper = document.createElement('div');
-    wrapper.style.display = 'flex';
-    wrapper.style.flexDirection = 'column';
-    wrapper.style.gap = '10px';
-    wrapper.style.marginTop = '20px';
-    wrapper.style.maxWidth = '480px';
-    wrapper.style.marginLeft = 'auto';
-    wrapper.style.marginRight = 'auto';
-    wrapper.style.width = '100%';
-
-    const label = document.createElement('label');
-    label.style.fontFamily = 'var(--font-win-sans)';
-    label.style.fontSize = 'var(--fs-sm)';
-    label.style.fontWeight = 'bold';
-    label.style.color = 'var(--win-green)';
-    label.style.letterSpacing = '0.5px';
-    label.textContent = 'TYPE YOUR ANSWER BELOW:';
+    wrapper.className = 'fill-text';
 
     const input = document.createElement('input');
     input.type = 'text';
-    input.className = 'win-input-text';
-    input.placeholder = 'Type your answer here...';
+    input.className = 'field';
+    input.setAttribute('aria-label', 'Your answer');
     input.autocomplete = 'off';
     input.autocorrect = 'off';
     input.autocapitalize = 'none';
@@ -270,13 +230,12 @@ export const QuestionRenderers = {
     input.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && input.value.trim().length > 0) {
         const submitBtn = document.querySelector('#btn-submit');
-        if (submitBtn && !submitBtn.classList.contains('win-btn-disabled')) {
+        if (submitBtn && !submitBtn.classList.contains('is-disabled')) {
           submitBtn.click();
         }
       }
     });
 
-    wrapper.appendChild(label);
     wrapper.appendChild(input);
     container.appendChild(wrapper);
     setTimeout(() => input.focus(), 100);
@@ -310,12 +269,10 @@ export const QuestionRenderers = {
       wrapper.innerHTML = '';
 
       const leftCol = document.createElement('div');
-      leftCol.style.display = 'flex';
-      leftCol.style.flexDirection = 'column';
-      leftCol.style.gap = '10px';
+      leftCol.className = 'match-col';
 
       leftCards.forEach(card => {
-        const div = document.createElement('div');
+        const div = document.createElement('button');
         div.className = 'match-card';
         if (matchedPairIds.has(card.pairId)) div.classList.add('matched');
         if (selectedLeft === card) div.classList.add('selected');
@@ -333,12 +290,10 @@ export const QuestionRenderers = {
       });
 
       const rightCol = document.createElement('div');
-      rightCol.style.display = 'flex';
-      rightCol.style.flexDirection = 'column';
-      rightCol.style.gap = '10px';
+      rightCol.className = 'match-col';
 
       rightCards.forEach(card => {
-        const div = document.createElement('div');
+        const div = document.createElement('button');
         div.className = 'match-card';
         if (matchedPairIds.has(card.pairId)) div.classList.add('matched');
         if (selectedRight === card) div.classList.add('selected');
@@ -370,8 +325,8 @@ export const QuestionRenderers = {
         } else {
           SFX.playWrong();
           // Add tactile red shake animation
-          if (selectedLeft.el) selectedLeft.el.classList.add('win-shake');
-          if (selectedRight.el) selectedRight.el.classList.add('win-shake');
+          if (selectedLeft.el) selectedLeft.el.classList.add('shake');
+          if (selectedRight.el) selectedRight.el.classList.add('shake');
 
           setTimeout(() => {
             selectedLeft = null;

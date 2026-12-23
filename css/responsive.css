@@ -1,125 +1,175 @@
 /* ==========================================================================
-   Learning Language - Fullscreen Layouts & Crisp Contrast Rules
+   Learning Language - Phones, Short Windows, Motion
    ========================================================================== */
 
-/* Screen Wrapper fills 100% width and height */
-.screen-wrapper {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  margin: 0;
-  overflow: hidden;
-  background-color: var(--win-grey);
-}
-
-/* Fullscreen Window Layout */
-.win-window-full {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  background-color: var(--win-grey) !important;
-  color: var(--win-black) !important;
-  border: none;
-}
-
-/* Scrollable Main Content Body */
-.window-body-scroll {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 16px;
-  gap: 14px;
-  overflow-y: auto;
-  background-color: var(--win-grey) !important;
-  color: var(--win-black) !important;
-  -webkit-overflow-scrolling: touch;
-}
-
-/* Fixed Bottom Action Footer */
-.window-footer-fixed {
-  padding: 12px 16px;
-  background-color: var(--win-grey) !important;
-  border-top: 2px solid var(--win-white) !important;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  z-index: 10;
-  box-shadow: 0 -2px 0 var(--win-shadow-dark);
-}
-
-/* Question Header Bar (White Inset Box) */
-.question-prompt-card {
-  background-color: var(--win-white) !important;
-  border: 2px solid !important;
-  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
-  padding: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: inset 1px 1px 0px var(--win-black) !important;
-}
-
-.question-prompt-text {
-  font-family: var(--font-win-sans);
-  font-weight: bold;
-  font-size: 18px;
-  color: var(--win-navy) !important;
-  line-height: 1.4;
-}
-
-/* Audio Speaker Button (Compact Icon Style) */
-.btn-speaker {
-  background-color: var(--win-grey) !important;
-  color: var(--win-black) !important;
-  border: 2px solid !important;
-  border-color: var(--win-white) var(--win-shadow-dark) var(--win-shadow-dark) var(--win-white) !important;
-  padding: 6px 12px;
-  font-size: 13px;
-  font-weight: bold;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.btn-speaker:active {
-  border-color: var(--win-shadow-dark) var(--win-white) var(--win-white) var(--win-shadow-dark) !important;
-}
-
-/* Landscape Rules */
-@media screen and (orientation: landscape) and (max-height: 600px) {
-  .window-body-scroll {
-    padding: 10px;
-    gap: 10px;
+@media (max-width: 640px) {
+  :root {
+    --gutter: 16px;
   }
 
-  .question-prompt-card {
-    padding: 10px 14px;
+  html,
+  body {
+    background: var(--surface);
   }
 
-  .question-prompt-text {
-    font-size: 14px;
+  .screen-head {
+    gap: 8px;
+    min-height: 56px;
+    padding: 0 8px 0 16px;
   }
 
-  .window-footer-fixed {
-    padding: 8px 12px;
+  .screen-head:has(> .icon-btn:first-child) {
+    padding: 0 14px 0 4px;
+  }
+
+  .screen-body {
+    padding-top: 16px;
+  }
+
+  .screen-foot {
+    gap: 8px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .screen-foot .btn {
+    min-height: 48px;
+  }
+
+  .screen-foot .btn-main {
+    flex: 1;
+  }
+
+  .course-list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .question {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+
+  .question h1,
+  .lesson-rule {
+    flex: none;
+  }
+
+  .question h1 {
+    font-size: 25px;
+  }
+
+  .answers {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .quiz-answer-btn {
+    min-height: 56px;
+    padding: 6px 16px;
+    font-size: 17px;
+  }
+
+  .quiz-answer-btn.selected,
+  .quiz-answer-btn.correct-choice,
+  .quiz-answer-btn.incorrect-choice {
+    padding: 5px 15px;
+  }
+
+  .match-grid {
+    gap: 8px;
+  }
+
+  .match-card {
+    font-size: 16px;
+  }
+
+  .quiz-foot.correct,
+  .quiz-foot.incorrect {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-top: 14px;
+  }
+
+  .quiz-foot.correct .btn-main,
+  .quiz-foot.incorrect .btn-main {
+    flex: none;
+    margin-left: 0;
+  }
+
+  .quiz-foot b {
+    font-size: 22px;
+  }
+
+  .quiz-foot p {
+    font-size: 15px;
+  }
+
+  .stat-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .menu:not(.context-menu),
+  .dialog {
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    border-width: 1px 0 0;
+    border-radius: 17px 17px 0 0;
+  }
+
+  .menu:not(.context-menu) {
+    padding: 12px 8px calc(16px + env(safe-area-inset-bottom));
+  }
+
+  .menu::backdrop {
+    background: rgba(28, 29, 27, 0.32);
+  }
+
+  .menu-row {
+    min-height: 48px;
+  }
+
+  .dialog {
+    padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
   }
 }
 
-/* Touch Device Target Sizing */
-@media (pointer: coarse) {
+/* Landscape phones */
+@media (max-height: 500px) {
+  .screen-head {
+    min-height: 48px;
+  }
 
-  .win-btn,
-  .word-tile,
-  .match-card,
-  .map-node {
-    min-height: 46px;
+  .screen-body {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .screen-foot {
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+
+  .question {
+    margin-bottom: 14px;
+  }
+
+  .question h1 {
+    font-size: 20px;
+  }
+
+  .quiz-answer-btn {
+    min-height: 52px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

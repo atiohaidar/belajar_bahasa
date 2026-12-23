@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Learning Language - Refactored Seamless Quiz Screen View
-   Features Live Gameplay Timer (Waktu Pengerjaan), Colored Progress Bar,
+   Learning Language - Quiz Screen View
+   Features Colored Progress Bar,
    Inline Hints, Keyboard Controls, and Dual Speed Audio
    ========================================================================== */
 
@@ -20,10 +20,8 @@ export const QuizScreen = {
     let currentRendererState = null;
     let activeRendererCleanup = null;
     let isFeedbackActive = false;
-    let timerInterval = null;
 
     const cleanup = () => {
-      if (timerInterval) clearInterval(timerInterval);
       if (typeof activeRendererCleanup === 'function') {
         activeRendererCleanup();
         activeRendererCleanup = null;
@@ -48,95 +46,46 @@ export const QuizScreen = {
       const currentNum = quizState.currentIndex + 1;
 
       container.innerHTML = `
-        <div class="screen-wrapper">
-          <div class="win-window-full">
-            
-            <!-- Window Titlebar with Live Timer -->
-            <div class="win-titlebar">
-              <span style="display: inline-flex; align-items: center; gap: 6px;">${Icons.game(14, 'var(--win-white)')} QUIZ: ${lesson.title.toUpperCase()}</span>
-              <div style="display: flex; align-items: center; gap: 12px;">
-                <span id="quiz-live-timer" style="font-family: var(--font-win-sans); font-size: 12px; color: var(--win-yellow); background: #000; padding: 2px 8px; border: 1px solid #fff; display: inline-flex; align-items: center; gap: 4px;">
-                  ${Icons.timer(13, 'var(--win-yellow)')} ${quizState.getFormattedTime()}
-                </span>
-                <button id="btn-quit" class="win-title-btn" title="Quit Quiz">X</button>
+        <div class="screen">
+          <header class="screen-head quiz-head">
+            <button id="btn-quit" class="icon-btn" aria-label="Quit quiz">${Icons.close()}</button>
+            <div class="progress" role="img" aria-label="Question ${currentNum} of ${total}">
+              ${Array(total).fill(0).map((_, i) => {
+                const outcome = quizState.questionOutcomes[i];
+                let segClass = 'empty';
+                if (outcome === 'correct') segClass = 'correct';
+                else if (outcome === 'incorrect') segClass = 'incorrect';
+                else if (i === quizState.currentIndex) segClass = 'active';
+                return `<span class="${segClass}"></span>`;
+              }).join('')}
+            </div>
+            <span class="lives" role="img" aria-label="${quizState.lives} ${quizState.lives === 1 ? 'life' : 'lives'}">${Array(quizState.lives).fill(Icons.life()).join('')}</span>
+          </header>
+
+          <div class="screen-body quiz">
+            <div class="question">
+              <h1>${q.question}</h1>
+              <div class="speak">
+                <button id="btn-read-prompt" class="btn btn-line btn-square" aria-label="Listen">${Icons.listen()}</button>
+                <button id="btn-slow-prompt" class="btn btn-line">Slow</button>
               </div>
             </div>
 
-            <!-- Quiz Header Info & Live Colored Progress Bar -->
-            <div style="padding: 10px 16px; background-color: var(--win-grey); border-bottom: 2px solid var(--win-shadow-dark);">
-              <div style="display: flex; justify-content: space-between; align-items: center; font-weight: bold; font-size: 12px; margin-bottom: 8px;">
-                <span>QUESTION ${currentNum} OF ${total}</span>
-                <span style="color: var(--win-navy); display: inline-flex; align-items: center; gap: 4px;">
-                  SCORE: ${quizState.score} PTS &nbsp;|&nbsp; ${Array(quizState.lives).fill(Icons.heart(14, '#e74c3c')).join(' ')}
-                </span>
-              </div>
+            <!-- Inline Non-Blocking Collapsible Hint Box -->
+            <p id="inline-hint-box" class="hint-box" style="display: none;">${q.explanation || 'Read the options carefully.'}</p>
 
-              <!-- Segmented Colored Progress Bar -->
-              <div class="win-progress-trough">
-                ${Array(total).fill(0).map((_, i) => {
-                  const outcome = quizState.questionOutcomes[i];
-                  let segClass = 'empty';
-                  if (outcome === 'correct') segClass = 'correct';
-                  else if (outcome === 'incorrect') segClass = 'incorrect';
-                  else if (i === quizState.currentIndex) segClass = 'active';
-                  return `<div class="win-progress-segment ${segClass}"></div>`;
-                }).join('')}
-              </div>
-            </div>
+            <!-- Render Target Container -->
+            <div id="question-render-container"></div>
+          </div>
 
-            <!-- Scrollable Question Content Body -->
-            <div class="window-body-scroll" style="justify-content: center;">
-              
-              <!-- Clean Question Prompt Card -->
-              <div class="question-prompt-card">
-                <div class="question-prompt-text">
-                  ${q.question}
-                </div>
-                <div style="display: flex; gap: 6px; flex-wrap: nowrap;">
-                  <button id="btn-read-prompt" class="btn-speaker" title="Listen Normal Speed">
-                    ${Icons.speaker(13, 'currentColor')} <span style="font-size:11px; font-weight:bold;">Listen</span>
-                  </button>
-                  <button id="btn-slow-prompt" class="btn-speaker" title="Listen Slow Speed">
-                    ${Icons.slow(13, 'currentColor')} <span style="font-size:11px; font-weight:bold;">Slow</span>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Inline Non-Blocking Collapsible Hint Box -->
-              <div id="inline-hint-box" style="display: none; background-color: #ffffcc; border: 1px dashed #cc9900; padding: 10px; font-size: 13px; line-height: 1.4; color: #333; margin-top: 8px;">
-                ${Icons.hint(14, '#f39c12')} <strong>Hint:</strong> ${q.explanation || 'Read the prompt options carefully!'}
-              </div>
-
-              <!-- Render Target Container -->
-              <div id="question-render-container"></div>
-
-            </div>
-
-            <!-- Inline Feedback Bar Container (Populated when user checks answer) -->
-            <div id="feedback-drawer-container"></div>
-
-            <!-- Fixed Bottom Action Bar -->
-            <div class="window-footer-fixed">
-              <button id="btn-hint" class="win-btn" style="font-size: var(--fs-sm); border-style: dashed;">
-                ${Icons.hint(14, '#f39c12')} Hint
-              </button>
-              <button id="btn-submit" class="win-btn win-btn-navy win-btn-disabled" style="font-size: var(--fs-base); padding: 12px 32px;">
-                CHECK ANSWER ↵
-              </button>
-            </div>
-
+          <!-- Actions, turns into the feedback bar after checking -->
+          <div id="quiz-foot" class="screen-foot quiz-foot">
+            <div id="feedback-drawer-container" role="status"></div>
+            <button id="btn-hint" class="btn btn-line">Hint</button>
+            <button id="btn-submit" class="btn btn-main is-disabled">Check</button>
           </div>
         </div>
       `;
-
-      // Start / Update Live Timer Interval
-      if (timerInterval) clearInterval(timerInterval);
-      const timerEl = container.querySelector('#quiz-live-timer');
-      timerInterval = setInterval(() => {
-        if (timerEl) {
-          timerEl.innerHTML = `${Icons.timer(13, 'var(--win-yellow)')} ${quizState.getFormattedTime()}`;
-        }
-      }, 1000);
 
       const speechLang = (router && router.data && router.data.courseInfo) ? router.data.courseInfo.speechLang : 'en-US';
 
@@ -153,11 +102,10 @@ export const QuizScreen = {
       container.querySelector('#btn-quit').addEventListener('click', () => {
         SFX.playClick();
         Dialog.show({
-          title: 'QUIT QUIZ?',
-          message: 'Are you sure you want to quit this quiz? Progress will be lost.',
-          icon: Icons.question(22, '#3498db'),
+          title: 'Quit quiz?',
+          message: 'Progress will be lost.',
           cancelText: 'Resume',
-          okText: 'Quit Quiz',
+          okText: 'Quit',
           onOk: () => {
             cleanup();
             quizState.clearSession();
@@ -191,9 +139,9 @@ export const QuizScreen = {
         }
         if (!isFeedbackActive) {
           if (state.isReady) {
-            submitBtn.classList.remove('win-btn-disabled');
+            submitBtn.classList.remove('is-disabled');
           } else {
-            submitBtn.classList.add('win-btn-disabled');
+            submitBtn.classList.add('is-disabled');
           }
         }
       });
@@ -212,7 +160,7 @@ export const QuizScreen = {
 
           // Auto-hide inline hint box to eliminate duplicated hint text
           hintBox.style.display = 'none';
-          hintBtn.classList.add('win-btn-disabled');
+          hintBtn.style.display = 'none';
 
           // Trigger visual option color feedback (Green for correct, Red for selected wrong)
           if (typeof currentRendererState.showFeedback === 'function') {
@@ -220,26 +168,15 @@ export const QuizScreen = {
           }
 
           // Render Inline Feedback Drawer (No intrusive modal overlay!)
+          container.querySelector('#quiz-foot').classList.add(isCorrect ? 'correct' : 'incorrect');
           feedbackContainer.innerHTML = `
-            <div class="quiz-inline-feedback ${isCorrect ? 'correct' : 'incorrect'}">
-              <div style="display: flex; align-items: center; justify-content: space-between;">
-                <div style="font-size: 15px; font-weight: bold; color: ${isCorrect ? 'var(--win-green)' : 'var(--win-red)'}; display: inline-flex; align-items: center; gap: 6px;">
-                  ${isCorrect ? `${Icons.check(16, 'var(--win-green)')} Correct Answer! (+10 XP)` : `${Icons.cross(16, 'var(--win-red)')} Not quite right!`}
-                </div>
-                <div style="font-size: 12px; font-weight: bold; font-family: var(--font-win-sans); display: inline-flex; align-items: center; gap: 4px;">
-                  ${isCorrect ? `${Icons.party(14, '#f39c12')} FIRST ATTEMPT BONUS!` : `${Icons.heartBroken(14, '#d9534f')} -1 LIFE`}
-                </div>
-              </div>
-              <div style="font-size: 14px; color: #333; line-height: 1.5; margin-top: 2px;">
-                ${result.explanation || (isCorrect ? 'Great job on this concept!' : 'Review the rule and try again next time.')}
-              </div>
-            </div>
+            <b>${isCorrect ? `+${result.xpEarnedThisQuestion} XP` : 'Not quite, 1 life lost'}</b>
+            ${result.explanation ? `<p>${result.explanation}</p>` : ''}
           `;
 
-          // Morph Check Button into Next / Continue Button
-          submitBtn.innerHTML = 'CONTINUE ▶';
-          submitBtn.classList.remove('win-btn-disabled');
-          submitBtn.classList.add('win-btn-green');
+          // Morph Check Button into Continue Button
+          submitBtn.textContent = 'Continue';
+          submitBtn.classList.remove('is-disabled');
           submitBtn.focus();
 
         } else {
@@ -249,11 +186,9 @@ export const QuizScreen = {
           if (quizState.lives <= 0) {
             cleanup();
             Dialog.show({
-              title: '💔 OUT OF LIVES',
-              message: 'You have run out of hearts for this quiz lesson. Would you like to study the grammar rule first or retry?',
-              icon: '📖',
-              cancelText: 'Study Rule First',
-              okText: 'Retry Quiz',
+              title: 'Out of lives',
+              cancelText: 'Study rule',
+              okText: 'See result',
               onCancel: () => router.navigate('explanation', { lesson }),
               onOk: () => {
                 const summary = quizState.finishQuiz();

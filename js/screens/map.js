@@ -31,28 +31,20 @@ export const MapScreen = {
     }
 
     container.innerHTML = `
-      <div class="screen-wrapper">
+      <div class="screen">
         
-        <!-- Game Section Header Bar -->
-        <div style="background-color: var(--win-grey); border-bottom: 2px solid var(--win-shadow-dark); padding: 8px 16px; display: flex; justify-content: space-between; align-items: center; z-index: 10;">
-          <div style="font-family: var(--font-win-sans); font-weight: bold; font-size: 13px; color: var(--win-navy); display: inline-flex; align-items: center; gap: 6px;">
-            ${Icons.game(14, 'var(--win-navy)')} WORLD MAP - SECTION 1: FOUNDATION (TAP LEVEL TO PLAY ➔)
-          </div>
-          <button id="btn-home" class="win-btn" style="padding: 4px 10px; font-size: 11px;">
-            Home
-          </button>
-        </div>
+        <header class="screen-head">
+          <button id="btn-home" class="icon-btn" aria-label="Home">${Icons.back()}</button>
+          <h1>World map</h1>
+        </header>
 
         <!-- Horizontal Overworld Map Canvas -->
-        <div class="map-viewport-horizontal" id="map-viewport">
-          <div class="map-horizontal-stage" id="map-stage" style="width: ${stageWidth}px; height: 380px; position: relative;">
+        <div class="map-viewport" id="map-viewport">
+          <div class="map-stage" id="map-stage" style="width: ${stageWidth}px;">
             
             <!-- Dynamic SVG Path Connecting Line -->
-            <svg class="map-svg-horizontal" style="width: ${stageWidth}px; height: 380px; position: absolute; top:0; left:0;" viewBox="0 0 ${stageWidth} 380">
-              <!-- Dark Path Drop Shadow -->
-              <path d="${pathD}" stroke="rgba(0, 0, 0, 0.4)" stroke-width="12" stroke-linecap="round" fill="none"/>
-              <!-- Yellow Dashed Smooth Path -->
-              <path d="${pathD}" stroke="#ffff00" stroke-width="6" stroke-dasharray="12,8" stroke-linecap="round" fill="none"/>
+            <svg class="map-svg" viewBox="0 0 ${stageWidth} 380">
+              <path class="map-path" d="${pathD}" fill="none"/>
             </svg>
 
             <!-- Map Nodes -->
@@ -63,28 +55,22 @@ export const MapScreen = {
               const center = nodeCenters[idx];
 
               let nodeClass = 'locked';
-              let icon = '🔒';
+              let icon = Icons.lock(18);
               if (isCompleted) {
                 nodeClass = 'completed';
-                icon = Icons.check(18, 'var(--win-black)');
+                icon = Icons.check(24);
               } else if (isActive) {
                 nodeClass = 'active';
-                icon = Icons.star(18, '#ffffff');
+                icon = idx + 1;
               }
 
               return `
-                <div class="map-node-absolute ${nodeClass}" data-lesson-id="${lesson.id}" data-node-idx="${idx}"
+                <button class="map-node ${nodeClass}" data-lesson-id="${lesson.id}" data-node-idx="${idx}"
+                     aria-label="Level ${idx + 1}, ${lesson.title}, ${isCompleted ? 'completed' : (isActive ? 'ready' : 'locked')}"
                      style="left: ${center.cx - 32}px; top: ${center.cy - 32}px;">
                   ${icon}
-                  ${isActive ? `
-                    <!-- Standard User Avatar -->
-                    <div style="position:absolute; top:-38px; left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; pointer-events:none;">
-                      <div>${Icons.user(20, '#ffff00')}</div>
-                      <div style="font-weight:bold; font-size:9px; color:yellow; background:black; padding:1px 5px; border:1px solid white; border-radius:3px;">YOU</div>
-                    </div>
-                  ` : ''}
-                  <div class="node-label">0${idx + 1}. ${lesson.title}</div>
-                </div>
+                  <span class="node-label">${lesson.title}</span>
+                </button>
               `;
             }).join('')}
 
@@ -122,46 +108,23 @@ export const MapScreen = {
       let isBelow = false;
 
       if (topPos < 10) {
-        topPos = center.cy + 45; // Position below node if near top
+        topPos = center.cy + 84; // Position below node and its label if near top
         isBelow = true;
       }
 
       popoverContainer.innerHTML = `
-        <div class="node-popover-card ${isBelow ? 'pos-below' : ''}" 
+        <div class="node-popover ${isBelow ? 'pos-below' : ''}" 
              style="left: ${Math.max(10, leftPos)}px; top: ${topPos}px; width: ${popoverWidth}px;">
-          
-          <div class="win-titlebar">
-            <span>LEVEL 0${idx + 1}: ${lesson.title.toUpperCase()}</span>
-            <button id="btn-popover-close" class="win-title-btn">X</button>
+          <div class="popover-head">
+            <h2>${lesson.title}</h2>
+            <button id="btn-popover-close" class="icon-btn" aria-label="Close">${Icons.close(16)}</button>
           </div>
-
-          <div class="popover-body">
-            <div style="display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 11px; font-weight: bold; font-family: var(--font-win-mono); color: ${isCompleted ? 'var(--win-green)' : (isUnlocked ? 'var(--win-navy)' : 'var(--win-red)')};">
-                ${isCompleted ? '✓ LESSON COMPLETED' : (isUnlocked ? '★ READY TO PLAY' : '🔒 LOCKED STAGE')}
-              </span>
-              <span style="font-size: 11px; font-weight: bold; color: var(--win-gold); background: #000; padding: 2px 6px; border-radius: 3px;">
-                +50 XP
-              </span>
-            </div>
-
-            <div style="font-size: 12px; color: #333; line-height: 1.4;">
-              Questions: <strong>${lesson.quiz.length}</strong>
-            </div>
-          </div>
-
-          <div class="popover-actions">
-            ${isUnlocked ? `
-              <button id="pop-btn-play" class="win-btn win-btn-navy" style="font-size: 13px; padding: 8px; width: 100%;">
-                ▶ PLAY LEVEL NOW
-              </button>
-            ` : `
-              <div style="font-size: 11px; color: var(--win-red); font-weight: bold; width: 100%; text-align: center;">
-                🔒 Complete previous level to unlock!
-              </div>
-            `}
-          </div>
-
+          <p>${isCompleted ? 'Completed. ' : ''}${lesson.quiz.length} questions, +50 XP</p>
+          ${isUnlocked ? `
+            <button id="pop-btn-play" class="btn btn-main">Play</button>
+          ` : `
+            <p class="status-locked">Locked. Complete the previous level first.</p>
+          `}
         </div>
       `;
 
@@ -195,7 +158,7 @@ export const MapScreen = {
     };
 
     // Node Click Handlers
-    container.querySelectorAll('.map-node-absolute').forEach((node) => {
+    container.querySelectorAll('.map-node').forEach((node) => {
       const handler = (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -214,7 +177,7 @@ export const MapScreen = {
 
     // Close popover when clicking anywhere else on stage
     container.querySelector('#map-viewport').addEventListener('click', (e) => {
-      if (!e.target.closest('.map-node-absolute') && !e.target.closest('.node-popover-card')) {
+      if (!e.target.closest('.map-node') && !e.target.closest('.node-popover')) {
         closePopover();
       }
     });

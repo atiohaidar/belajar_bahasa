@@ -1,10 +1,9 @@
 /* ==========================================================================
-   Learning Language - Custom Win98 Retro Right-Click Context Menu
+   Learning Language - Right-Click Context Menu
    ========================================================================== */
 
 import { SFX } from '../utils/sfx.js';
 import { Dialog } from './dialog.js';
-import { Icons } from '../utils/icons.js';
 
 export const ContextMenu = {
   menuEl: null,
@@ -38,30 +37,17 @@ export const ContextMenu = {
     if (this.menuEl) return;
 
     this.menuEl = document.createElement('div');
-    this.menuEl.id = 'win-context-menu';
-    this.menuEl.className = 'win-window win-context-menu';
+    this.menuEl.id = 'context-menu';
+    this.menuEl.className = 'menu context-menu';
     this.menuEl.style.display = 'none';
     this.menuEl.style.position = 'fixed';
     this.menuEl.style.zIndex = '10000';
 
     this.menuEl.innerHTML = `
-      <div class="win-context-header">
-        Learning Language
-      </div>
-      <div class="win-context-divider"></div>
-      <button class="win-context-item" id="ctx-home" style="display: flex; align-items: center; gap: 6px;">
-        ${Icons.user(12, 'currentColor')} Go to Home
-      </button>
-      <button class="win-context-item" id="ctx-map" style="display: flex; align-items: center; gap: 6px;">
-        ${Icons.game(12, 'currentColor')} World Map
-      </button>
-      <button class="win-context-item" id="ctx-profile" style="display: flex; align-items: center; gap: 6px;">
-        ${Icons.user(12, 'currentColor')} Player Profile
-      </button>
-      <div class="win-context-divider"></div>
-      <button class="win-context-item" id="ctx-about" style="display: flex; align-items: center; gap: 6px;">
-        ${Icons.hint(12, 'currentColor')} About Game
-      </button>
+      <button class="menu-row" id="ctx-home">Home</button>
+      <button class="menu-row" id="ctx-map">World map</button>
+      <button class="menu-row" id="ctx-profile">Profile</button>
+      <button class="menu-row" id="ctx-about">About</button>
     `;
 
     document.body.appendChild(this.menuEl);
@@ -88,11 +74,14 @@ export const ContextMenu = {
     this.menuEl.querySelector('#ctx-about').addEventListener('click', () => {
       SFX.playClick();
       this.hide();
-      Dialog.show({
-        title: 'ABOUT LEARNING LANGUAGE',
-        message: 'Learning Language v1.0<br>Retro Hybrid Language Learning System.<br><br>© 2026 Retro English Systems Inc.',
-        icon: Icons.game(22, 'var(--win-navy)')
-      });
+      this.showAbout();
+    });
+  },
+
+  showAbout() {
+    Dialog.show({
+      title: 'Learning Language',
+      message: 'Version 1.0'
     });
   },
 
@@ -102,7 +91,7 @@ export const ContextMenu = {
 
     // Ensure menu stays within screen bounds
     const menuWidth = 180;
-    const menuHeight = 160;
+    const menuHeight = 200;
 
     const posX = Math.min(x, window.innerWidth - menuWidth - 10);
     const posY = Math.min(y, window.innerHeight - menuHeight - 10);
